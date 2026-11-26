@@ -40,10 +40,10 @@ website = "https://nationalarchives.gov.uk"
 crawl = [ "selective", "event", "thematic" ]
 authority = { type = "public_record", documentation = "https://legislation.gov.uk/ukpga/Eliz2/6-7/51/contents" } # Public Records Act 1958 (6 & 7 Eliz. 2 c. 51)
 coverage = "1996-01-01/.." # Began capturing in 2003; backfilled coverage to 1996 by the Internet Archive
-domains = [ ".gov.uk" ] # the eu-exit collection covers EU law sources (e.g. eur-lex.europa.eu) as they stood at the end of the Brexit transition period
+domains = [ ".gov.uk" ] # The eu-exit collection covers EU law sources (e.g. eur-lex.europa.eu) as they stood at the end of the Brexit transition period
 collections = [
   { id = "ukgwa", name = "UK Government Web Archive", coverage = "1996-01-01/.." },
-  { id = "eu-exit", name = "EU Exit Web Archive", coverage = "2018-09-01/2020-12-31" } # earliest capture seen 2018-09-23; final EUR-Lex captures on 31 Dec 2020 (IP completion day)
+  { id = "eu-exit", name = "EU Exit Web Archive", coverage = "2018-09-01/2020-12-31" } # Earliest capture seen 2018-09-23; final EUR-Lex captures on 31 December 2020 (IP completion day)
 ]
 
 [api]
