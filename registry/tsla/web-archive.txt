@@ -15,7 +15,7 @@ website = "https://sos.tn.gov/tsla"
 
 [archive.scope]
 crawl = [ "selective", "periodical" ] # Tennessee state agency websites and born-digital state documents (annual reports, rules and regulations, serials); 120 public collections
-authority = { type = "public_record" } # collected to fulfil the Library's requirement to collect born-digital state documents
+authority = { type = "public_record" } # Collected to fulfil the Library's requirement to collect born-digital state documents
 coverage = "2006-01-01/.."
 domains = [ ".tn.gov" ]
 

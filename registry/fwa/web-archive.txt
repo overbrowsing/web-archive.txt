@@ -16,6 +16,6 @@ website = "https://kansalliskirjasto.fi"
 
 [archive.scope]
 crawl = [ "national_domain", "regional_domain", "periodical", "thematic" ]
-authority = { type = "legal_deposit", documentation = "https://finlex.fi/fi/laki/ajantasa/2007/20071433" } # legal deposit extended to the web in 2007 (Laki kulttuuriaineistojen tallettamisesta ja säilyttämisestä 1433/2007)
+authority = { type = "legal_deposit", documentation = "https://finlex.fi/fi/laki/ajantasa/2007/20071433" } # Legal deposit extended to the web in 2007 (Laki kulttuuriaineistojen tallettamisesta ja säilyttämisestä 1433/2007)
 coverage = "2006-01-01/.."
 domains = [ ".fi", ".ax" ]

@@ -9,7 +9,7 @@ website = "https://archive-it.org/organizations/1613"
 
 [archive.organisation]
 name = [ "Institute of Chartered Accountants in England and Wales", { alt = "ICAEW" } ]
-type = "nonprofit" # professional accountancy body, Royal Charter
+type = "nonprofit" # Professional accountancy body, Royal Charter
 location = [ "GB" ]
 website = "https://www.icaew.com"
 

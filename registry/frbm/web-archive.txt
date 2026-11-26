@@ -9,14 +9,14 @@ website = "https://archive-it.org/organizations/1079"
 
 [archive.organisation]
 name = [ "Federal Reserve Bank of Minneapolis", { alt = "Minneapolis Fed" } ]
-type = "government" # regional Reserve Bank of the U.S. Federal Reserve System
+type = "government" # Regional Reserve Bank of the U.S. Federal Reserve System
 location = [ "US-MN" ]
 website = "https://www.minneapolisfed.org"
 
 [archive.scope]
 crawl = [ "selective", "event" ] # Federal Reserve System websites, FRS COVID-19 response and external economic research conferences
 authority = { type = "institutional" }
-coverage = "2020-03-20/.." # Began capturing in March 2020; backfilled coverage to by the Internet Archive
+coverage = "1998-01-01/.." # Began capturing in March 2020; backfilled coverage to 1998 by the Internet Archive
 
 [api]
 documentation = "https://support.archive-it.org/hc/en-us/articles/115001790023-Access-Archive-It-s-Wayback-index-with-the-CDX-C-API"

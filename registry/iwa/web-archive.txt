@@ -16,7 +16,7 @@ website = "https://landsbokasafn.is"
 
 [archive.scope]
 crawl = [ "national_domain", "selective", "event" ]
-authority = { type = "legal_deposit", documentation = "https://althingi.is/lagas/nuna/2002020.html" } # legal deposit extended to the web in 2003 (Lög nr. 20/2002 um skylduskil til safna)
+authority = { type = "legal_deposit", documentation = "https://althingi.is/lagas/nuna/2002020.html" } # Legal deposit extended to the web in 2003 (Lög nr. 20/2002 um skylduskil til safna)
 coverage = "2004-10-01/.." # national_domain crawls (several times/year); selective (weekly); events (e.g. elections) harvested separately
 domains = [ ".is" ]
 

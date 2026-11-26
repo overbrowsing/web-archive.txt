@@ -16,7 +16,7 @@ website = "https://nuk.uni-lj.si"
 
 [archive.scope]
 crawl = [ "national_domain", "selective", "thematic" ]
-authority = { type = "legal_deposit", documentation = "https://pisrs.si/pregledNpb?idPredpisa=ZAKO3606&idPredpisaChng=ZAKO3606" } # legal deposit extended to the web in 2006 (Zakon o obveznem izvodu publikacij / ZOIPub)
+authority = { type = "legal_deposit", documentation = "https://pisrs.si/pregledNpb?idPredpisa=ZAKO3606&idPredpisaChng=ZAKO3606" } # Legal deposit extended to the web in 2006 (Zakon o obveznem izvodu publikacij / ZOIPub)
 coverage = "2007-01-01/.."
 domains = [ ".si" ]
 

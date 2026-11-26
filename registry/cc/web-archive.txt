@@ -14,9 +14,9 @@ location = [ "US" ]
 
 [archive.scope]
 crawl = [ "bulk" ]
-authority = { type = "voluntary" } # crawls the open web on an opt-out basis (robots.txt-compliant); not a legal deposit or public record mandate
+authority = { type = "voluntary" } # Crawls the open web on an opt-out basis (robots.txt-compliant); not a legal deposit or public record mandate
 coverage = "2008-01-01/.."
-collections = [ # new crawls are added monthly; see full/latest list at https://index.commoncrawl.org/collinfo.json
+collections = [ # New crawls are added monthly; see full/latest list at https://index.commoncrawl.org/collinfo.json
   { id = "CC-MAIN-2026-43", name = "October 2026 Index" },
   { id = "CC-MAIN-2026-39", name = "September 2026 Index" },
   { id = "CC-MAIN-2026-34", name = "August 2026 Index" },
@@ -150,7 +150,7 @@ collections = [ # new crawls are added monthly; see full/latest list at https://
 
 [api]
 documentation = "https://commoncrawl.org/get-started"
-rate_limit = false # bulk WARC/WAT/WET data is freely downloadable via HTTP(S) (data.commoncrawl.org) and S3 (s3://commoncrawl/) with no authentication or quota required
+rate_limit = false # Bulk WARC/WAT/WET data is freely downloadable via HTTP(S) (data.commoncrawl.org) and S3 (s3://commoncrawl/) with no authentication or quota required
 
 [api.cdx]
 query = { endpoint = "https://index.commoncrawl.org/{collection}-index?url={url}", access = "online" } # {collection} is a monthly crawl ID (e.g. CC-MAIN-2025-43); no single index covers all crawls, full list at https://index.commoncrawl.org/collinfo.json

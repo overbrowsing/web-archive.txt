@@ -16,6 +16,6 @@ website = "https://dnb.de"
 
 [archive.scope]
 crawl = [ "bulk", "selective", "thematic", "event" ]
-authority = { type = "legal_deposit", documentation = "https://gesetze-im-internet.de/dnbg/BJNR133800006.html" } # legal deposit extended to the web in 2006 (DNBG amendment)
+authority = { type = "legal_deposit", documentation = "https://gesetze-im-internet.de/dnbg/BJNR133800006.html" } # Legal deposit extended to the web in 2006 (DNBG amendment)
 coverage = "2006-01-01/.."
 domains = [ ".de" ]

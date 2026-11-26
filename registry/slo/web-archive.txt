@@ -15,7 +15,7 @@ website = "https://ulib.sk"
 
 [archive.scope]
 crawl = [ "national_domain", "selective", "thematic" ]
-authority = { type = "legal_deposit", documentation = "https://slov-lex.sk/pravne-predpisy/SK/ZZ/2022/265" } # legal deposit extended to the web in 2022 (Publications Act, No. 265/2022 Z.z., covers electronic periodicals/web portals); national-domain harvests run under a separate ERDF-funded project mandate
+authority = { type = "legal_deposit", documentation = "https://slov-lex.sk/pravne-predpisy/SK/ZZ/2022/265" } # Legal deposit extended to the web in 2022 (Publications Act, No. 265/2022 Z.z., covers electronic periodicals/web portals); national-domain harvests run under a separate ERDF-funded project mandate
 coverage = "2015-01-01/.."
 domains = [ ".sk" ]
 

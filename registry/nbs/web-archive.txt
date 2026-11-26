@@ -15,6 +15,6 @@ website = "https://nb.rs"
 
 [archive.scope]
 crawl = [ "national_domain" ]
-authority = { type = "legal_deposit", documentation = "https://www.paragraf.rs/propisi/zakon-o-bibliotecko-informacionoj-delatnosti.html" } # legal deposit extended to the web in 2011 (Zakon o bibliotečko-informacionoj delatnosti)
+authority = { type = "legal_deposit", documentation = "https://www.paragraf.rs/propisi/zakon-o-bibliotecko-informacionoj-delatnosti.html" } # Legal deposit extended to the web in 2011 (Zakon o bibliotečko-informacionoj delatnosti)
 coverage = "2015-01-01/.."
 domains = [ ".rs", ".срб" ]

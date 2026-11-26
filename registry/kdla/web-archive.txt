@@ -14,7 +14,7 @@ location = [ "US-KY" ]
 website = "https://kdla.ky.gov"
 
 [archive.scope]
-crawl = [ "selective" ] # websites from all three branches of Kentucky state government: Executive Branch constitutional officers, the Legislative Research Commission and the Kentucky Court of Justice
+crawl = [ "selective" ] # Websites from all three branches of Kentucky state government: Executive Branch constitutional officers, the Legislative Research Commission and the Kentucky Court of Justice
 authority = { type = "public_record" }
 coverage = "2009-01-01/.."
 domains = [ ".ky.gov" ]

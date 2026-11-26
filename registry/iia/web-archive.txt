@@ -15,7 +15,7 @@ website = "https://nli.org.il"
 
 [archive.scope]
 crawl = [ "national_domain", "selective", "thematic" ]
-authority = { type = "legal_deposit", documentation = "https://nevo.co.il/law_html/law00/157675.htm" } # legal deposit extended to the web in 2018 (National Library Regulations 5779-2018, enacted under s.23(4) of the National Library Law 5768-2007)
+authority = { type = "legal_deposit", documentation = "https://nevo.co.il/law_html/law00/157675.htm" } # Legal deposit extended to the web in 2018 (National Library Regulations 5779-2018, enacted under s.23(4) of the National Library Law 5768-2007)
 coverage = "2013-09-01/.."
 domains = [ ".il" ]
 

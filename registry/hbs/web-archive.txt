@@ -9,7 +9,7 @@ website = "https://archive-it.org/organizations/719"
 
 [archive.organisation]
 name = [ "Harvard Business School", { alt = "HBS" } ]
-type = "university" # collected by Baker Library Special Collections
+type = "university" # Collected by Baker Library Special Collections
 location = [ "US-MA" ]
 website = "https://www.library.hbs.edu"
 

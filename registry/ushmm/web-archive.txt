@@ -14,7 +14,7 @@ location = [ "US-DC" ]
 website = "https://www.ushmm.org"
 
 [archive.scope]
-crawl = [ "selective", "thematic" ] # museum websites and social media, Holocaust Encyclopedia, History Unfolded, ephemeral films
+crawl = [ "selective", "thematic" ] # Museum websites and social media, Holocaust Encyclopedia, History Unfolded, ephemeral films
 authority = { type = "institutional" }
 coverage = "2019-12-31/.."
 

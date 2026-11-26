@@ -14,7 +14,7 @@ location = [ "DE", "DE-BY" ]
 website = "https://www.bsb-muenchen.de"
 
 [archive.scope]
-crawl = [ "selective", "thematic" ] # official publications of Bavarian state institutions, plus Bavarica and BSB collecting strengths (ancient studies, history, music, Eastern Europe); ~1,500 sites harvested twice yearly (2017)
+crawl = [ "selective", "thematic" ] # Official publications of Bavarian state institutions, plus Bavarica and BSB collecting strengths (ancient studies, history, music, Eastern Europe); ~1,500 sites harvested twice yearly (2017)
 authority = { type = "institutional" } # 2008 decree on electronic publications of Bavarian state agencies; other sites archived with publisher permission
 coverage = "2010-01-01/.."
 

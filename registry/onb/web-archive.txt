@@ -16,7 +16,7 @@ website = "https://onb.ac.at"
 
 [archive.scope]
 crawl = [ "national_domain", "bulk", "selective", "event", "thematic" ]
-authority = { type = "legal_deposit", documentation = "https://ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000719" } # legal deposit extended to the web in 2009 (Mediengesetz amendment)
+authority = { type = "legal_deposit", documentation = "https://ris.bka.gv.at/GeltendeFassung.wxe?Abfrage=Bundesnormen&Gesetzesnummer=10000719" } # Legal deposit extended to the web in 2009 (Mediengesetz amendment)
 coverage = "2009-03-01/.." # .at domain crawls (annually since 2017, previously biennial); selected sites (daily, media/politics); national events (e.g. elections) harvested separately
 domains = [ ".at" ]
 

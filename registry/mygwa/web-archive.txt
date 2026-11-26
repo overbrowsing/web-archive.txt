@@ -5,7 +5,7 @@ last_updated = "2026-09-30"
 id = "mygwa"
 name = [ "Malaysian Government Web Archive", { alt = "MyGWA" } ]
 established = "2017"
-website = "https://mygwa.arkib.gov.my" # search, subject and A-Z browsing over WARC captures; no public Wayback, CDX or Memento endpoint found
+website = "https://mygwa.arkib.gov.my" # Search, subject and A-Z browsing over WARC captures; no public Wayback, CDX or Memento endpoint found
 
 [archive.organisation]
 name = [ "Arkib Negara Malaysia", { en = "National Archives of Malaysia" } ]

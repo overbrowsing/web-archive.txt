@@ -14,7 +14,7 @@ location = [ "CA-ON" ]
 website = "https://www.utoronto.ca"
 
 [archive.scope]
-crawl = [ "selective", "thematic", "event" ] # e.g. Canadian Government Information, Canadian Labour Unions, Canadian Political Parties, Hong Kong Politics, COVID-19 in Ontario
+crawl = [ "selective", "thematic", "event" ] # Collections include Canadian Government Information, Canadian Labour Unions, Canadian Political Parties, Hong Kong Politics, COVID-19 in Ontario
 authority = { type = "institutional" }
 coverage = "2005-10-04/.."
 

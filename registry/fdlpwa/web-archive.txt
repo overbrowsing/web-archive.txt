@@ -15,7 +15,7 @@ website = "https://gpo.gov"
 
 [archive.scope]
 crawl = [ "selective" ]
-authority = { type = "public_record", documentation = "https://govinfo.gov/content/pkg/GOVPUB-GP3-PURL-gpo89707/pdf/GOVPUB-GP3-PURL-gpo89707.pdf" } # statutory FDLP mandate under Title 44, U.S.C. (chs. 17, 19, 41) for permanent public access to federal agency web content
+authority = { type = "public_record", documentation = "https://govinfo.gov/content/pkg/GOVPUB-GP3-PURL-gpo89707/pdf/GOVPUB-GP3-PURL-gpo89707.pdf" } # Statutory FDLP mandate under Title 44, U.S.C. (chs. 17, 19, 41) for permanent public access to federal agency web content
 
 [api]
 documentation = "https://support.archive-it.org/hc/en-us/articles/115001790023-Access-Archive-It-s-Wayback-index-with-the-CDX-C-API"

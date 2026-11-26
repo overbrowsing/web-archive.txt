@@ -10,7 +10,7 @@ email = "webarchives@worldbank.org"
 
 [archive.organisation]
 name = [ "World Bank Group", { alt = "WBG" } ]
-type = "government" # intergovernmental organisation, headquartered in Washington, D.C.
+type = "government" # Intergovernmental organisation, headquartered in Washington, D.C.
 location = [ "US" ]
 website = "https://www.worldbank.org/en/archive/home"
 

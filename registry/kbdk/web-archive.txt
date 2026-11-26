@@ -16,5 +16,5 @@ website = "https://kb.dk"
 
 [archive.scope]
 crawl = [ "bulk", "selective", "event" ]
-authority = { type = "legal_deposit", documentation = "https://retsinformation.dk/eli/lta/2004/1439" } # legal deposit extended to the web in 2004 (Legal Deposit Act)
+authority = { type = "legal_deposit", documentation = "https://retsinformation.dk/eli/lta/2004/1439" } # Legal deposit extended to the web in 2004 (Legal Deposit Act)
 coverage = "2005-01-01/.."

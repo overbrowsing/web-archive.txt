@@ -15,8 +15,8 @@ website = "https://msl.mt.gov"
 
 [archive.scope]
 crawl = [ "selective" ] # Montana state agency websites and other key mt.gov sites; companion to MSL's digitised state publications
-authority = { type = "public_record", documentation = "https://msl.mt.gov/research/state_publications/mtgov_connect/mtgov_connect_faq" } # statutory mandate to ensure permanent public access to state publications (Montana Code Annotated)
-coverage = "1996-01-01/.." # capturing since March 2007; backfilled coverage to 1996 by the Internet Archive
+authority = { type = "public_record", documentation = "https://msl.mt.gov/research/state_publications/mtgov_connect/mtgov_connect_faq" } # Statutory mandate to ensure permanent public access to state publications (Montana Code Annotated)
+coverage = "1996-01-01/.." # Began capturing in March 2007; backfilled coverage to 1996 by the Internet Archive
 domains = [ ".mt.gov" ]
 
 [api]

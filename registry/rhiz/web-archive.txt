@@ -13,7 +13,7 @@ location = [ "US" ]
 website = "https://rhizome.org"
 
 [archive.scope]
-crawl = [ "selective", "thematic" ] # captures artists' websites and net art/digital-culture properties, largely in support of Rhizome's ArtBase preservation programme
+crawl = [ "selective", "thematic" ] # Captures artists' websites and net art/digital-culture properties, largely in support of Rhizome's ArtBase preservation programme
 authority = { type = "institutional" }
 
 [api]

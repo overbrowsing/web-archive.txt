@@ -15,9 +15,9 @@ location = [ "US-NC" ]
 website = "https://archives.ncdcr.gov"
 
 [archive.scope]
-crawl = [ "selective" ] # websites and limited social media of North Carolina state agencies, occupational licensing boards and commissions; WARCs downloadable at https://archive.org/details/ArchiveIt-Partner-67
+crawl = [ "selective" ] # Websites and limited social media of North Carolina state agencies, occupational licensing boards and commissions; WARCs downloadable at https://archive.org/details/ArchiveIt-Partner-67
 authority = { type = "public_record" }
-coverage = "1996-01-01/.." # capturing since September 2005; backfilled coverage to 1996 by the Internet Archive
+coverage = "1996-01-01/.." # Began capturing in September 2005; backfilled coverage to 1996 by the Internet Archive
 domains = [ ".nc.gov" ]
 
 [api]

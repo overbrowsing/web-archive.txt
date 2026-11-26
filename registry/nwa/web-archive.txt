@@ -16,8 +16,8 @@ website = "https://nb.no"
 
 [archive.scope]
 crawl = [ "national_domain", "event" ]
-authority = { type = "legal_deposit", documentation = "https://lovdata.no/dokument/NL/lov/1989-06-09-32" } # legal deposit extended to the web in 2016 (amendment LOV-2015-06-19-72, enabling full .no domain harvesting)
-coverage = "2001-01-01/.." # full-domain harvests paused 2008-2016 pending legal basis, subdomain/event harvesting continued throughout
+authority = { type = "legal_deposit", documentation = "https://lovdata.no/dokument/NL/lov/1989-06-09-32" } # Legal deposit extended to the web in 2016 (amendment LOV-2015-06-19-72, enabling full .no domain harvesting)
+coverage = "2001-01-01/.." # Full-domain harvests paused 2008-2016 pending legal basis; subdomain/event harvesting continued throughout
 domains = [ ".no" ]
 
 [api]

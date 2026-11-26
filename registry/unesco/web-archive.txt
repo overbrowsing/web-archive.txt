@@ -4,7 +4,7 @@ last_updated = "2026-11-16"
 [archive]
 id = "unesco"
 name = "UNESCO Web Archive"
-website = "https://webarchive.unesco.org" # hosted by the Internet Archive (Wayback)
+website = "https://webarchive.unesco.org" # Hosted by the Internet Archive (Wayback)
 
 [archive.organisation]
 name = [ "United Nations Educational, Scientific and Cultural Organization", { alt = "UNESCO" } ]

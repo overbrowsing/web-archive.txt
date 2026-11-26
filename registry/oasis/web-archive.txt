@@ -16,5 +16,5 @@ website = "https://nl.go.kr"
 
 [archive.scope]
 crawl = [ "national_domain", "bulk", "selective", "event", "thematic" ]
-authority = { type = "legal_deposit", documentation = "https://elaw.klri.re.kr/eng_service/lawView.do?hseq=46323" } # legal deposit extended to the web in 2004 (Library Act Art. 22, collection of online materials)
+authority = { type = "legal_deposit", documentation = "https://elaw.klri.re.kr/eng_service/lawView.do?hseq=46323" } # Legal deposit extended to the web in 2004 (Library Act Art. 22, collection of online materials)
 domains = [ ".kr" ]

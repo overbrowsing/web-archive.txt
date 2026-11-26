@@ -8,14 +8,14 @@ website = "https://ghostarchive.org"
 
 [archive.organisation]
 name = [ "Unknown" ]
-type = "commercial" # small volunteer-run independent project; operator not publicly identified
+type = "commercial" # Small volunteer-run independent project; operator not publicly identified
 
 [archive.scope]
-crawl = [ "selective" ] # on-demand user captures, including YouTube videos and social media posts
+crawl = [ "selective" ] # On-demand user captures, including YouTube videos and social media posts
 authority = { type = "voluntary" }
 
 [api]
 rate_limit = true
 
 [replay]
-rewritten = "https://ghostarchive.org/archive/{datetime}/{url}" # redirects to the nearest capture's short ID (e.g. /archive/CVHxY); search at /search?term={url}
+rewritten = "https://ghostarchive.org/archive/{datetime}/{url}" # Redirects to the nearest capture's short ID (e.g. /archive/CVHxY); search at /search?term={url}

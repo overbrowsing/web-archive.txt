@@ -10,7 +10,7 @@ email = "literatur-im-netz@dla-marbach.de"
 
 [archive.organisation]
 name = [ "Deutsches Literaturarchiv Marbach", { en = "German Literature Archive Marbach", alt = "DLA" } ]
-type = "research_institute" # literary archive and research library run by the Deutsche Schillergesellschaft
+type = "research_institute" # Literary archive and research library run by the Deutsche Schillergesellschaft
 location = [ "DE-BW" ]
 website = "https://www.dla-marbach.de"
 

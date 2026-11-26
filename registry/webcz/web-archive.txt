@@ -16,7 +16,7 @@ website = "https://nkp.cz"
 
 [archive.scope]
 crawl = [ "national_domain", "selective", "thematic", "event" ]
-authority = { type = "voluntary" } # Czech Legal Deposit Act doesn't cover online-born documents; Webarchiv harvests without a specific legal mandate, and Copyright Act prevents the National Library from making archived copies public without publisher agreement
+authority = { type = "voluntary" } # The Czech Legal Deposit Act does not cover online-born documents; Webarchiv harvests without a specific legal mandate, and the Copyright Act prevents the National Library from making archived copies public without publisher agreement
 coverage = "2000-01-01/.."
 domains = [ ".cz" ]
 

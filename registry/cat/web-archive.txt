@@ -16,7 +16,7 @@ website = "https://bnc.cat"
 
 [archive.scope]
 crawl = [ "regional_domain", "bulk", "selective", "event", "thematic" ]
-authority = { type = "legal_deposit", documentation = "https://bnc.cat/eng/professionals/legal-deposit" } # legal deposit extended to the web in 2011 (Llei 23/2011, de dipòsit legal)
+authority = { type = "legal_deposit", documentation = "https://bnc.cat/eng/professionals/legal-deposit" } # Legal deposit extended to the web in 2011 (Llei 23/2011, de dipòsit legal)
 coverage = "2005-01-01/.."
 domains = [ ".cat" ]
 

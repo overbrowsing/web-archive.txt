@@ -9,7 +9,7 @@ website = "https://archive-it.org/organizations/1403"
 
 [archive.organisation]
 name = [ "United Nations", { alt = "UN" } ]
-type = "government" # intergovernmental organisation, headquartered in New York
+type = "government" # Intergovernmental organisation, headquartered in New York
 location = [ "US-NY" ]
 website = "https://www.un.org"
 

@@ -9,7 +9,7 @@ website = "https://archive-it.org/organizations/2675"
 
 [archive.organisation]
 name = [ "United Nations Office for the Coordination of Humanitarian Affairs", { alt = "OCHA" } ]
-type = "government" # intergovernmental organisation, part of the UN Secretariat
+type = "government" # Intergovernmental organisation, part of the UN Secretariat
 location = [ "US-NY" ]
 website = "https://www.unocha.org"
 

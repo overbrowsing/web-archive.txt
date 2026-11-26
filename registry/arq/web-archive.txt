@@ -1,5 +1,5 @@
 version = "0.1"
-last_updated = "2026-08-17"
+last_updated = "2026-11-26"
 
 [archive]
 id = "arq"
@@ -21,8 +21,8 @@ coverage = "1996-01-01/.." # Began capturing in 2007; backfilled coverage to 199
 domains = [ ".pt" ]
 
 [api]
-documentation = "https://github.com/arquivo/pwa-technologies/wiki/APIs"
-rate_limit = true # 250 requests/60s (CDX API), 400 requests/60s (Memento API), per IP; exceeding the limit returns HTTP 429 and repeated breaches can permanently block the IP
+documentation = "https://github.com/arquivo/pwa-technologies/wiki/APIs" # Also offers full-text search (https://arquivo.pt/textsearch?q={query}) and image search (https://arquivo.pt/imagesearch?q={query}) APIs, both returning JSON
+rate_limit = true # 250 requests/60s (CDX and full-text search APIs), 400 requests/60s (Memento and image search APIs), per IP; exceeding the limit returns HTTP 429 and repeated breaches can permanently block the IP
 
 [api.memento]
 timemap = { endpoint = "https://arquivo.pt/wayback/timemap/json/{url}", access = "online" }

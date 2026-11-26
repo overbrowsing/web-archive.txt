@@ -16,7 +16,7 @@ website = "https://nla.gov.au"
 
 [archive.scope]
 crawl = [ "national_domain", "selective", "bulk", "event" ]
-authority = { type = "legal_deposit", documentation = "https://legislation.gov.au/C1968A00063/latest/text" } # legal deposit extended to the web in 2016 (Copyright Act 1968 amendment)
+authority = { type = "legal_deposit", documentation = "https://legislation.gov.au/C1968A00063/latest/text" } # Legal deposit extended to the web in 2016 (Copyright Act 1968 amendment)
 coverage = "1996-01-01/.."
 domains = [ ".au" ]
 

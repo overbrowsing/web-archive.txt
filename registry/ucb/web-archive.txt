@@ -14,7 +14,7 @@ location = [ "US-CA" ]
 website = "https://www.lib.berkeley.edu"
 
 [archive.scope]
-crawl = [ "selective", "thematic", "event" ] # e.g. International Development Organizations, Belarus Crisis 2020-2021, At-Risk Afghanistan, North American Armenian organisations
+crawl = [ "selective", "thematic", "event" ] # Collections include International Development Organizations, Belarus Crisis 2020-2021, At-Risk Afghanistan, North American Armenian organisations
 authority = { type = "institutional" }
 coverage = "2015-06-23/.."
 

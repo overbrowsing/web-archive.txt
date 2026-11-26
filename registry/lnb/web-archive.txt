@@ -14,7 +14,7 @@ location = [ "LV" ]
 website = "https://lnb.gov.lv"
 
 [archive.scope]
-crawl = [ "national_domain", "selective" ] # inferred from "legal deposit copies" wording
-authority = { type = "legal_deposit", documentation = "https://likumi.lv/ta/id/136682-obligato-eksemplaru-likums" } # legal deposit extended to the web in 2006 (Obligāto eksemplāru likums)
+crawl = [ "national_domain", "selective" ] # Inferred from the "legal deposit copies" wording
+authority = { type = "legal_deposit", documentation = "https://likumi.lv/ta/id/136682-obligato-eksemplaru-likums" } # Legal deposit extended to the web in 2006 (Obligāto eksemplāru likums)
 coverage = "2005-01-01/.."
 domains = [ ".lv" ]

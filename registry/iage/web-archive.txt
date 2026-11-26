@@ -14,7 +14,7 @@ location = [ "US-CA" ]
 website = "https://archive.org"
 
 [archive.scope]
-crawl = [ "event", "thematic" ] # e.g. Ukraine Conflict, Arab Spring 2011, #BlackLivesMatter, Wikileaks 2010 document release, Cuban web domain crawl
+crawl = [ "event", "thematic" ] # Collections include Ukraine Conflict, Arab Spring 2011, #BlackLivesMatter, WikiLeaks 2010 document release, Cuban web domain crawl
 authority = { type = "voluntary" }
 coverage = "2010-01-20/2024-05-28"
 

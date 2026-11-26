@@ -9,13 +9,13 @@ website = "https://archive-it.org/organizations/730"
 
 [archive.organisation]
 name = [ "Ivy Plus Libraries Confederation", { alt = "IPLC" } ]
-type = "university" # consortium of 13 research libraries: Brown, Chicago, Columbia, Cornell, Dartmouth, Duke, Harvard, Johns Hopkins, MIT, Penn, Princeton, Stanford and Yale
+type = "university" # Consortium of 13 research libraries: Brown, Chicago, Columbia, Cornell, Dartmouth, Duke, Harvard, Johns Hopkins, MIT, Penn, Princeton, Stanford and Yale
 location = [ "US" ]
 website = "https://ivpluslibraries.org"
 
 [archive.scope]
-crawl = [ "selective", "thematic" ] # curated thematic collections of freely available, at-risk web content; most crawled twice a year
-authority = { type = "voluntary" } # website owners are notified before crawling where possible
+crawl = [ "selective", "thematic" ] # Curated thematic collections of freely available, at-risk web content; most crawled twice a year
+authority = { type = "voluntary" } # Website owners are notified before crawling where possible
 coverage = "2013-01-01/.."
 
 [api]

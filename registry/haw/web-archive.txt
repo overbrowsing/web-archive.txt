@@ -15,8 +15,8 @@ website = "https://nsk.hr"
 
 [archive.scope]
 crawl = [ "selective", "national_domain", "thematic" ]
-authority = { type = "legal_deposit", documentation = "https://narodne-novine.nn.hr/clanci/sluzbeni/2020_06_66_1318.html" } # legal deposit extended to web in 2020 (Pravilnik o obveznom primjerku, NN 66/2020)
-coverage = "2004-01-01/.." # selective since 2004; national_domain/thematic since 2011
+authority = { type = "legal_deposit", documentation = "https://narodne-novine.nn.hr/clanci/sluzbeni/2020_06_66_1318.html" } # Legal deposit extended to the web in 2020 (Pravilnik o obveznom primjerku, NN 66/2020)
+coverage = "2004-01-01/.." # Selective since 2004; national_domain/thematic since 2011
 domains = [ ".hr" ]
 
 [api]

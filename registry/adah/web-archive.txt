@@ -14,7 +14,7 @@ location = [ "US-AL" ]
 website = "https://archives.alabama.gov"
 
 [archive.scope]
-crawl = [ "selective", "periodical" ] # state agency websites, agency and legislator social media, political blogs and regional organisations, captured periodically through the year
+crawl = [ "selective", "periodical" ] # State agency websites, agency and legislator social media, political blogs and regional organisations, captured periodically through the year
 authority = { type = "public_record", documentation = "https://archives.alabama.gov/manage/electronic/websites.aspx" }
 coverage = "2005-01-01/.."
 domains = [ ".alabama.gov" ]

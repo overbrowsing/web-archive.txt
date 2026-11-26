@@ -14,7 +14,7 @@ location = [ "NL" ]
 website = "https://www.nationaalarchief.nl"
 
 [archive.scope]
-crawl = [ "selective", "thematic" ] # collections include the Nationaal Archief's own websites, its Twitter account and thematic projects (e.g. TANAP, Baltic Connections)
+crawl = [ "selective", "thematic" ] # Collections include the Nationaal Archief's own websites, its Twitter account and thematic projects (e.g. TANAP, Baltic Connections)
 authority = { type = "public_record" }
 coverage = "2017-01-01/.."
 domains = [ ".nl" ]
