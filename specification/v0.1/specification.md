@@ -162,10 +162,10 @@ The following declares collection boundaries, crawl modalities, strategies and t
 crawl = [ "selective", "event", "thematic" ]
 authority = { type = "public_record", documentation = "https://legislation.gov.uk/ukpga/Eliz2/6-7/51/contents" } # Public Records Act 1958 (6 & 7 Eliz. 2 c. 51)
 coverage = "1996-01-01/.." # Began capturing in 2003; backfilled coverage to 1996 by the Internet Archive
-domains = [ ".gov.uk" ] # the eu-exit collection covers EU law sources (e.g. eur-lex.europa.eu) as they stood at the end of the Brexit transition period
+domains = [ ".gov.uk" ] # The eu-exit collection covers EU law sources (e.g. eur-lex.europa.eu) as they stood at the end of the Brexit transition period
 collections = [
   { id = "ukgwa", name = "UK Government Web Archive", coverage = "1996-01-01/.." },
-  { id = "eu-exit", name = "EU Exit Web Archive", coverage = "2018-09-01/2020-12-31" } # earliest capture seen 2018-09-23; final EUR-Lex captures on 31 Dec 2020 (IP completion day)
+  { id = "eu-exit", name = "EU Exit Web Archive", coverage = "2018-09-01/2020-12-31" } # Earliest capture seen 2018-09-23; final EUR-Lex captures on 31 December 2020 (IP completion day)
 ]
 ```
 
@@ -174,8 +174,8 @@ collections = [
 
 [archive.scope]
 crawl = [ "national_domain", "event" ]
-authority = { type = "legal_deposit", documentation = "https://lovdata.no/dokument/NL/lov/1989-06-09-32" } # legal deposit extended to the web in 2016 (amendment LOV-2015-06-19-72, enabling full .no domain harvesting)
-coverage = "2001-01-01/.." # full-domain harvests paused 2008-2016 pending legal basis, subdomain/event harvesting continued throughout
+authority = { type = "legal_deposit", documentation = "https://lovdata.no/dokument/NL/lov/1989-06-09-32" } # Legal deposit extended to the web in 2016 (amendment LOV-2015-06-19-72, enabling full .no domain harvesting)
+coverage = "2001-01-01/.." # Full-domain harvests paused 2008-2016 pending legal basis; subdomain/event harvesting continued throughout
 domains = [ ".no" ]
 ```
 
@@ -207,8 +207,8 @@ The following declares information relating to API documentation, access conditi
 # 'api' declaration for Arquivo.pt
 
 [api]
-documentation = "https://github.com/arquivo/pwa-technologies/wiki/APIs"
-rate_limit = true # 250 requests/60s (CDX API), 400 requests/60s (Memento API), per IP; exceeding the limit returns HTTP 429 and repeated breaches can permanently block the IP
+documentation = "https://github.com/arquivo/pwa-technologies/wiki/APIs" # Also offers full-text search (https://arquivo.pt/textsearch?q={query}) and image search (https://arquivo.pt/imagesearch?q={query}) APIs, both returning JSON
+rate_limit = true # 250 requests/60s (CDX and full-text search APIs), 400 requests/60s (Memento and image search APIs), per IP; exceeding the limit returns HTTP 429 and repeated breaches can permanently block the IP
 ```
 
 ```toml
@@ -374,10 +374,10 @@ website = "https://nationalarchives.gov.uk"
 crawl = [ "selective", "event", "thematic" ]
 authority = { type = "public_record", documentation = "https://legislation.gov.uk/ukpga/Eliz2/6-7/51/contents" } # Public Records Act 1958 (6 & 7 Eliz. 2 c. 51)
 coverage = "1996-01-01/.." # Began capturing in 2003; backfilled coverage to 1996 by the Internet Archive
-domains = [ ".gov.uk" ] # the eu-exit collection covers EU law sources (e.g. eur-lex.europa.eu) as they stood at the end of the Brexit transition period
+domains = [ ".gov.uk" ] # The eu-exit collection covers EU law sources (e.g. eur-lex.europa.eu) as they stood at the end of the Brexit transition period
 collections = [
   { id = "ukgwa", name = "UK Government Web Archive", coverage = "1996-01-01/.." },
-  { id = "eu-exit", name = "EU Exit Web Archive", coverage = "2018-09-01/2020-12-31" } # earliest capture seen 2018-09-23; final EUR-Lex captures on 31 Dec 2020 (IP completion day)
+  { id = "eu-exit", name = "EU Exit Web Archive", coverage = "2018-09-01/2020-12-31" } # Earliest capture seen 2018-09-23; final EUR-Lex captures on 31 December 2020 (IP completion day)
 ]
 
 [api]
@@ -419,8 +419,8 @@ website = "https://nb.no"
 
 [archive.scope]
 crawl = [ "national_domain", "event" ]
-authority = { type = "legal_deposit", documentation = "https://lovdata.no/dokument/NL/lov/1989-06-09-32" } # legal deposit extended to the web in 2016 (amendment LOV-2015-06-19-72, enabling full .no domain harvesting)
-coverage = "2001-01-01/.." # full-domain harvests paused 2008-2016 pending legal basis, subdomain/event harvesting continued throughout
+authority = { type = "legal_deposit", documentation = "https://lovdata.no/dokument/NL/lov/1989-06-09-32" } # Legal deposit extended to the web in 2016 (amendment LOV-2015-06-19-72, enabling full .no domain harvesting)
+coverage = "2001-01-01/.." # Full-domain harvests paused 2008-2016 pending legal basis; subdomain/event harvesting continued throughout
 domains = [ ".no" ]
 
 [api]
