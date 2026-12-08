@@ -1,0 +1,36 @@
+version = "0.1"
+last_updated = "2026-12-08"
+
+[archive]
+id = "isl"
+name = "Indiana State Library"
+established = "2020"
+website = "https://archive-it.org/organizations/1662"
+
+[archive.organisation]
+name = [ "Indiana State Library" ]
+type = "state_library"
+location = [ "US-IN" ]
+website = "https://www.in.gov/library"
+
+[archive.scope]
+crawl = [ "selective" ] # Indiana state agency websites with born-digital publications, one collection per agency
+authority = { type = "institutional" }
+coverage = "2020-04-09/.." # Began capturing in spring 2020
+domains = [ ".in.gov" ]
+
+[api]
+documentation = "https://support.archive-it.org/hc/en-us/articles/115001790023-Access-Archive-It-s-Wayback-index-with-the-CDX-C-API"
+rate_limit = true
+
+[api.memento]
+timemap = { endpoint = "https://wayback.archive-it.org/org-1662/timemap/json/{url}", access = "online" }
+timegate = { endpoint = "https://wayback.archive-it.org/org-1662/{url}", access = "online" }
+
+[api.cdx]
+query = { endpoint = "https://wayback.archive-it.org/org-1662/timemap/cdx?url={url}", access = "online" }
+
+[replay]
+rewritten = "https://wayback.archive-it.org/org-1662/{datetime}/{url}"
+no_toolbar = "https://wayback.archive-it.org/org-1662/{datetime}if_/{url}"
+raw = "https://wayback.archive-it.org/org-1662/{datetime}id_/{url}"

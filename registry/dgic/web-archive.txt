@@ -1,0 +1,36 @@
+version = "0.1"
+last_updated = "2026-12-08"
+
+[archive]
+id = "dgic"
+name = "Delaware Government Information Center"
+established = "2008"
+website = "https://archive-it.org/organizations/338"
+
+[archive.organisation]
+name = [ "Government Information Center", { alt = "GIC" } ]
+type = "government" # Delaware state agency that manages the delaware.gov web portal
+location = [ "US-DE" ]
+website = "https://gic.delaware.gov"
+
+[archive.scope]
+crawl = [ "selective", "periodical", "event" ] # Delaware state agency, board, court and municipal websites and agency blogs, grouped by department; end-of-term captures of elected officials' websites
+authority = { type = "institutional" }
+coverage = "2008-11-17/.."
+domains = [ ".delaware.gov" ]
+
+[api]
+documentation = "https://support.archive-it.org/hc/en-us/articles/115001790023-Access-Archive-It-s-Wayback-index-with-the-CDX-C-API"
+rate_limit = true
+
+[api.memento]
+timemap = { endpoint = "https://wayback.archive-it.org/org-338/timemap/json/{url}", access = "online" }
+timegate = { endpoint = "https://wayback.archive-it.org/org-338/{url}", access = "online" }
+
+[api.cdx]
+query = { endpoint = "https://wayback.archive-it.org/org-338/timemap/cdx?url={url}", access = "online" }
+
+[replay]
+rewritten = "https://wayback.archive-it.org/org-338/{datetime}/{url}"
+no_toolbar = "https://wayback.archive-it.org/org-338/{datetime}if_/{url}"
+raw = "https://wayback.archive-it.org/org-338/{datetime}id_/{url}"

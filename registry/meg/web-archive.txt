@@ -1,0 +1,19 @@
+version = "0.1"
+last_updated = "2026-12-08"
+
+[archive]
+id = "meg"
+name = [ "ウェブ魚拓", { en = "Megalodon", alt = "Web Gyotaku" } ]
+established = "2005"
+website = "https://megalodon.jp" # No Wayback, CDX or Memento endpoint; captures of a URL are listed at https://megalodon.jp/?url={url} (shortcut https://gyo.tc/{url}), and each capture is served at /YYYY-MMDD-HHMM-SS/{url}
+
+[archive.organisation]
+name = [ "株式会社アフィリティー", { en = "Affility Co., Ltd." } ]
+type = "commercial"
+location = [ "JP" ]
+website = "https://affility.co.jp"
+
+[archive.scope]
+crawl = [ "selective" ] # On-demand user captures of individual pages, used to cite and preserve web content
+authority = { type = "voluntary" }
+coverage = "2007-07-01/.." # Captures made up to the first half of 2007 were lost in a backup failure, announced 12 November 2010

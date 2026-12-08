@@ -1,0 +1,36 @@
+version = "0.1"
+last_updated = "2026-12-08"
+
+[archive]
+id = "nmsl"
+name = "New Mexico State Library State Government Website Archive"
+established = "2023"
+website = "https://archive-it.org/organizations/2701"
+
+[archive.organisation]
+name = [ "New Mexico State Library" ]
+type = "state_library" # Division of the New Mexico Department of Cultural Affairs
+location = [ "US-NM" ]
+website = "https://nmstatelibrary.org"
+
+[archive.scope]
+crawl = [ "selective", "periodical" ] # New Mexico state agency websites and content that was historically printed, collected twice a year
+authority = { type = "public_record" } # Companion to the State Depository Clearinghouse, to which state agencies send publications for preservation and public access
+coverage = "2023-08-09/.."
+domains = [ ".nm.gov" ]
+
+[api]
+documentation = "https://support.archive-it.org/hc/en-us/articles/115001790023-Access-Archive-It-s-Wayback-index-with-the-CDX-C-API"
+rate_limit = true
+
+[api.memento]
+timemap = { endpoint = "https://wayback.archive-it.org/org-2701/timemap/json/{url}", access = "online" }
+timegate = { endpoint = "https://wayback.archive-it.org/org-2701/{url}", access = "online" }
+
+[api.cdx]
+query = { endpoint = "https://wayback.archive-it.org/org-2701/timemap/cdx?url={url}", access = "online" }
+
+[replay]
+rewritten = "https://wayback.archive-it.org/org-2701/{datetime}/{url}"
+no_toolbar = "https://wayback.archive-it.org/org-2701/{datetime}if_/{url}"
+raw = "https://wayback.archive-it.org/org-2701/{datetime}id_/{url}"

@@ -1,0 +1,36 @@
+version = "0.1"
+last_updated = "2026-12-08"
+
+[archive]
+id = "njsl"
+name = "New Jersey State Library"
+established = "2020"
+website = "https://archive-it.org/organizations/1143"
+
+[archive.organisation]
+name = [ "New Jersey State Library", { alt = "NJSL" } ]
+type = "state_library"
+location = [ "US-NJ" ]
+website = "https://www.njstatelib.org"
+
+[archive.scope]
+crawl = [ "selective", "event" ] # New Jersey Governor, Legislature, Courts and state agency websites, plus a COVID-19 collection
+authority = { type = "institutional" }
+coverage = "2020-04-14/.."
+domains = [ ".nj.gov" ]
+
+[api]
+documentation = "https://support.archive-it.org/hc/en-us/articles/115001790023-Access-Archive-It-s-Wayback-index-with-the-CDX-C-API"
+rate_limit = true
+
+[api.memento]
+timemap = { endpoint = "https://wayback.archive-it.org/org-1143/timemap/json/{url}", access = "online" }
+timegate = { endpoint = "https://wayback.archive-it.org/org-1143/{url}", access = "online" }
+
+[api.cdx]
+query = { endpoint = "https://wayback.archive-it.org/org-1143/timemap/cdx?url={url}", access = "online" }
+
+[replay]
+rewritten = "https://wayback.archive-it.org/org-1143/{datetime}/{url}"
+no_toolbar = "https://wayback.archive-it.org/org-1143/{datetime}if_/{url}"
+raw = "https://wayback.archive-it.org/org-1143/{datetime}id_/{url}"

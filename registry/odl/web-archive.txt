@@ -1,0 +1,36 @@
+version = "0.1"
+last_updated = "2026-12-08"
+
+[archive]
+id = "odl"
+name = "Oklahoma Department of Libraries"
+established = "2010"
+website = "https://archive-it.org/organizations/449"
+
+[archive.organisation]
+name = [ "Oklahoma Department of Libraries", { alt = "ODL" } ]
+type = "state_library"
+location = [ "US-OK" ]
+website = "https://oklahoma.gov/libraries"
+
+[archive.scope]
+crawl = [ "selective", "periodical", "event" ] # Oklahoma state government websites and social media accounts, harvested annually, plus political campaign collections (e.g. 2010 Oklahoma Political Campaigns)
+authority = { type = "public_record" } # ODL serves as the official depository for state agency publications
+coverage = "2010-07-22/.." # Archive-It partner since July 2010
+domains = [ ".ok.gov", ".oklahoma.gov" ]
+
+[api]
+documentation = "https://support.archive-it.org/hc/en-us/articles/115001790023-Access-Archive-It-s-Wayback-index-with-the-CDX-C-API"
+rate_limit = true
+
+[api.memento]
+timemap = { endpoint = "https://wayback.archive-it.org/org-449/timemap/json/{url}", access = "online" }
+timegate = { endpoint = "https://wayback.archive-it.org/org-449/{url}", access = "online" }
+
+[api.cdx]
+query = { endpoint = "https://wayback.archive-it.org/org-449/timemap/cdx?url={url}", access = "online" }
+
+[replay]
+rewritten = "https://wayback.archive-it.org/org-449/{datetime}/{url}"
+no_toolbar = "https://wayback.archive-it.org/org-449/{datetime}if_/{url}"
+raw = "https://wayback.archive-it.org/org-449/{datetime}id_/{url}"
