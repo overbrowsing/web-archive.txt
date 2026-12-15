@@ -96,7 +96,7 @@ A specification validator is provided to verify conformance of a *web-archive.tx
    1. Validate a target *web-archive.txt*:
 
       ```bash
-      # macOS / Linux
+      # Mac / Linux
       ./validate path/to/web-archive.txt
 
       # Windows
@@ -106,7 +106,7 @@ A specification validator is provided to verify conformance of a *web-archive.tx
    2. Validate a target *web-archive.txt* against a version of the specification (e.g. v0.1):
 
       ```bash
-      # macOS / Linux
+      # Mac / Linux
       ./validate path/to/web-archive.txt --0.1
 
       # Windows
