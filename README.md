@@ -2,7 +2,7 @@
 
 ## Overview
 
-*web-archive.txt* is an open specification for web archive interoperability, defining a human- and machine-readable plain-text descriptor published via the Well-Known URI pattern ([RFC8615](https://rfc-editor.org/info/rfc8615)). It provides a consistent way for web archives to publish identity, scope and access interfaces while enabling discovery and verification of programmatic endpoints.
+*web-archive.txt* is a protocol for web archives to declare their scope and access. It defines a human- and machine-readable plain-text descriptor, published via the Well-Known URI pattern ([RFC8615](https://rfc-editor.org/info/rfc8615)), that gives web archives a consistent way to publish identity, scope and access interfaces while enabling discovery and verification of programmatic endpoints.
 
 ## Installation
 
