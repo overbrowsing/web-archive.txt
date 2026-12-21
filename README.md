@@ -4,20 +4,55 @@
 
 *web-archive.txt* is an open specification for web archive interoperability, defining a human- and machine-readable plain-text descriptor published via the Well-Known URI pattern ([RFC8615](https://rfc-editor.org/info/rfc8615)). It provides a consistent way for web archives to publish identity, scope and access interfaces while enabling discovery and verification of programmatic endpoints.
 
+## Installation
+
+   1. Clone the repository:
+
+      ```bash
+      git clone https://github.com/overbrowsing/web-archive.txt.git
+      cd web-archive.txt
+      ```
+
+## Usage
+
+A specification validator is provided to verify conformance of a *web-archive.txt* descriptor with the schema. It validates TOML structure, applies versioned schema rules, reports errors with location information, and can verify declared API endpoints.
+
+![web-archive.txt validator running in a terminal](assets/media/images/cli.gif)
+
+   1. Validate a target *web-archive.txt*:
+
+      ```bash
+      # Mac / Linux
+      ./validate path/to/web-archive.txt
+
+      # Windows
+      node bin/cli.js path/to/web-archive.txt
+      ```
+
+   2. Validate a target *web-archive.txt* against a version of the specification (e.g. v0.1):
+
+      ```bash
+      # Mac / Linux
+      ./validate path/to/web-archive.txt --0.1
+
+      # Windows
+      node bin/cli.js path/to/web-archive.txt --0.1
+      ```
+
 ## Why *web-archive.txt*?
 
-Web archives exist as a constellation of “[siloed nodes](http://dlib.org/dlib/november15/vandesompel/11vandesompel.html)”, with identity, scope, governance, and access often opaque or reliant on ad hoc knowledge. As systems evolve, aggregators and web archive registries can degrade, concentrating visibility in a few web archives. Our proposal, *web-archive.txt*, provides a decentralised way for each web archive to publish a standard, human- and machine-readable descriptor, making the web archiving landscape more findable, accessible, interoperable, and reusable ([FAIR](https://go-fair.org/fair-principles)).
+Web archives exist as a constellation of "[siloed nodes](http://dlib.org/dlib/november15/vandesompel/11vandesompel.html)", with identity, scope, governance, and access often opaque or reliant on ad hoc knowledge. As systems evolve, aggregators and web archive registries can degrade, concentrating visibility in a few web archives. Our proposal, *web-archive.txt*, provides a decentralised way for each web archive to publish a standard, human- and machine-readable descriptor, making the web archiving landscape more findable, accessible, interoperable, and reusable ([FAIR](https://go-fair.org/fair-principles)).
 
 ## *web-archive.txt* Specification
 
 > [!NOTE]
-> **[→ *web-archive.txt* Specification v0.1⁠](specification/v0.1/specification.md)**
+> **[→ *web-archive.txt* Specification v0.1](specification/v0.1/specification.md)**
 
 *web-archive.txt* descriptors are written in [TOML](https://toml.io), prioritising human readability while remaining fully machine-parseable. Native support for comments allows web archives to include additional implementation context without affecting interoperability.
 
 ### Example *web-archive.txt*
 
-The following is a complete *web-archive.txt* descriptor for the [UK Government Web Archive (UKGWA)⁠](https://nationalarchives.gov.uk/webarchive) ([available here](registry/ukgwa/web-archive.txt)):
+The following is a complete *web-archive.txt* descriptor for the [UK Government Web Archive (UKGWA)](https://nationalarchives.gov.uk/webarchive) ([available here](registry/ukgwa/web-archive.txt)):
 
 ```toml
 version = "0.1"
@@ -76,43 +111,6 @@ Web archives **MAY** additionally advertise the descriptor using an HTTP `Link` 
 Link: </.well-known/web-archive.txt>; rel="service-desc"
 ```
 
-## Validating a *web-archive.txt*
-
-A specification validator is provided to verify conformance of a *web-archive.txt* descriptor with the schema. It validates TOML structure, applies versioned schema rules, reports errors with location information, and can verify declared API endpoints.
-
-![web-archive.txt validator](assets/validator.gif)
-
-### Installation
-
-   1. Clone the repository:
-
-      ```bash
-      git clone https://github.com/overbrowsing/web-archive.txt.git
-      cd web-archive.txt
-      ```
-
-### Usage
-
-   1. Validate a target *web-archive.txt*:
-
-      ```bash
-      # Mac / Linux
-      ./validate path/to/web-archive.txt
-
-      # Windows
-      node bin/validator.js path/to/web-archive.txt
-      ```
-
-   2. Validate a target *web-archive.txt* against a version of the specification (e.g. v0.1):
-
-      ```bash
-      # Mac / Linux
-      ./validate path/to/web-archive.txt --0.1
-
-      # Windows
-      node bin/validator.js path/to/web-archive.txt --0.1
-      ```
-
 ## Registry
 
 Few web archives yet publish a *web-archive.txt* descriptor, leaving no common means of discovering what web archives exist, what they collect or how they may be queried.
@@ -123,7 +121,7 @@ It also served as the empirical basis for the [specification](specification/v0.1
 
 To be listed, or to update an entry, publish a *web-archive.txt* descriptor at `/.well-known/web-archive.txt` on your domain, then submit a [pull request](https://github.com/overbrowsing/web-archive.txt/pulls).
 
-| Web Archive                                                                                                             | Organisation                                                                                    | Type               | ID     | IIPC Member |
+| Web archive                                                                                                             | Organisation                                                                                    | Type               | ID     | IIPC member |
 |-------------------------------------------------------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------|--------------------|--------|:-----------:|
 | 🇺🇸 [Alabama State Archives](registry/adah/web-archive.txt)                                                               | Alabama Department of Archives and History                                                      | State Archive      | adah   |             |
 | 🏴 [archive.today (archive.ph)](registry/at/web-archive.txt)                                                             | Unknown                                                                                         | Commercial         | at     |             |
@@ -234,14 +232,15 @@ To be listed, or to update an entry, publish a *web-archive.txt* descriptor at `
 | 🇺🇳 [World Bank Group Web Archives](registry/wbg/web-archive.txt)                                                         | World Bank Group                                                                                | Government         | wbg    |             |
 | 🇨🇦 [York University Digital Library (YUDL)](registry/yudl/web-archive.txt)                                               | York University Libraries                                                                       | University         | yudl   | ✓           |
 
-### Using the Registry
+### Using the registry
 
-This registry **MAY** be used as an interim aggregator via the [GitHub Contents API](https://docs.github.com/en/rest/repos/contents/). The examples below show how:
+This registry **MAY** be used as an interim aggregator via [jsDelivr](https://jsdelivr.com), which serves the files from GitHub. The examples below show how. The [GitHub Contents API](https://docs.github.com/en/rest/repos/contents/) and `raw.githubusercontent.com` remain available as a fallback.
+
 
    1. Fetch a *web-archive.txt* descriptor from the registry (e.g. Internet Archive):
 
       ```bash
-      REGISTRY="https://raw.githubusercontent.com/overbrowsing/web-archive.txt/main/registry"
+      REGISTRY="https://cdn.jsdelivr.net/gh/overbrowsing/web-archive.txt@main/registry"
       ARCHIVE="ia"
 
       curl -sL "$REGISTRY/$ARCHIVE/web-archive.txt"
@@ -250,22 +249,22 @@ This registry **MAY** be used as an interim aggregator via the [GitHub Contents 
    2. Fetch every *web-archive.txt* descriptor from the registry:
 
       ```bash
-      REGISTRY="https://raw.githubusercontent.com/overbrowsing/web-archive.txt/main/registry"
-      ARCHIVES=$(curl -sL "https://api.github.com/repos/overbrowsing/web-archive.txt/contents/registry" | grep -o '"name": "[^"]*"' | cut -d'"' -f4)
+      REGISTRY="https://cdn.jsdelivr.net/gh/overbrowsing/web-archive.txt@main/registry"
+      ARCHIVES=$(curl -sL "https://data.jsdelivr.com/v1/packages/gh/overbrowsing/web-archive.txt@main?structure=flat" | grep -o '/registry/[^/]*/web-archive.txt' | cut -d'/' -f3)
 
       echo "$ARCHIVES" | while read -r ARCHIVE; do
         curl -sL "$REGISTRY/$ARCHIVE/web-archive.txt"
       done
       ```
 
-   3. Check which archives that support the CDX Server API or Memento Protocol have archived a URL, and show the number of captures.
+   3. Check which web archives that support the CDX Server API or Memento Protocol have archived a URI, and show the number of captures.
 
       ```bash
-      REGISTRY="https://raw.githubusercontent.com/overbrowsing/web-archive.txt/main/registry"
-      ARCHIVES=$(curl -sL "https://api.github.com/repos/overbrowsing/web-archive.txt/contents/registry" | grep -o '"name": "[^"]*"' | cut -d'"' -f4)
-      URL="https://example.com"
+      REGISTRY="https://cdn.jsdelivr.net/gh/overbrowsing/web-archive.txt@main/registry"
+      ARCHIVES=$(curl -sL "https://data.jsdelivr.com/v1/packages/gh/overbrowsing/web-archive.txt@main?structure=flat" | grep -o '/registry/[^/]*/web-archive.txt' | cut -d'/' -f3)
+      URI="https://example.com"
 
-      printf "\n%-14s %-12s %s\n%-14s %-12s %s\n" "Captures" "Source" "Archive" "--------" "------" "-------"
+      printf "\n%-14s %-12s %s\n%-14s %-12s %s\n" "Captures" "Source" "Web archive" "--------" "------" "-----------"
 
       echo "$ARCHIVES" | while read -r ARCHIVE; do
         DESCRIPTOR=$(curl -sL "$REGISTRY/$ARCHIVE/web-archive.txt")
@@ -274,7 +273,7 @@ This registry **MAY** be used as an interim aggregator via the [GitHub Contents 
         if [ -n "$CDX" ]; then SOURCE="CDX"; ENDPOINT="$CDX"; elif [ -n "$TIMEMAP" ]; then SOURCE="TimeMap"; ENDPOINT="$TIMEMAP"; else continue; fi
         COLLECTION=$(echo "$DESCRIPTOR" | grep -o '{ id = "[^"]*"' | head -1 | cut -d'"' -f2)
         QUERY=${ENDPOINT//\{collection\}/"$COLLECTION"}
-        QUERY=${QUERY//\{url\}/"$URL"}
+        QUERY=${QUERY//\{url\}/"$URI"}
         if [ "$SOURCE" = "CDX" ]; then
           CAPTURES=$(curl -sL -m 30 "$QUERY" | grep -cE '^[^ ]+ [0-9]{14} ')
         else
