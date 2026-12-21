@@ -2,46 +2,7 @@
 
 ## Overview
 
-*web-archive.txt* is a protocol for web archives to declare their scope and access. It defines a human- and machine-readable plain-text descriptor, published via the Well-Known URI pattern ([RFC8615](https://rfc-editor.org/info/rfc8615)), that gives web archives a consistent way to publish identity, scope and access interfaces while enabling discovery and verification of programmatic endpoints.
-
-## Installation
-
-   1. Clone the repository:
-
-      ```bash
-      git clone https://github.com/overbrowsing/web-archive.txt.git
-      cd web-archive.txt
-      ```
-
-## Usage
-
-A specification validator is provided to verify conformance of a *web-archive.txt* descriptor with the schema. It validates TOML structure, applies versioned schema rules, reports errors with location information, and can verify declared API endpoints.
-
-![web-archive.txt validator running in a terminal](assets/media/images/cli.gif)
-
-   1. Validate a target *web-archive.txt*:
-
-      ```bash
-      # Mac / Linux
-      ./validate path/to/web-archive.txt
-
-      # Windows
-      node bin/cli.js path/to/web-archive.txt
-      ```
-
-   2. Validate a target *web-archive.txt* against a version of the specification (e.g. v0.1):
-
-      ```bash
-      # Mac / Linux
-      ./validate path/to/web-archive.txt --0.1
-
-      # Windows
-      node bin/cli.js path/to/web-archive.txt --0.1
-      ```
-
-## Why *web-archive.txt*?
-
-Web archives exist as a constellation of "[siloed nodes](http://dlib.org/dlib/november15/vandesompel/11vandesompel.html)", with identity, scope, governance, and access often opaque or reliant on ad hoc knowledge. As systems evolve, aggregators and web archive registries can degrade, concentrating visibility in a few web archives. Our proposal, *web-archive.txt*, provides a decentralised way for each web archive to publish a standard, human- and machine-readable descriptor, making the web archiving landscape more findable, accessible, interoperable, and reusable ([FAIR](https://go-fair.org/fair-principles)).
+*web-archive.txt* is a protocol for web archives to declare their scope and access. One file states what a web archive holds. It is a human- and machine-readable plain-text descriptor, published via the Well-Known URI pattern ([RFC8615](https://rfc-editor.org/info/rfc8615)), enabling discovery and verification of each web archive's endpoints.
 
 ## *web-archive.txt* Specification
 
@@ -110,6 +71,39 @@ Web archives **MAY** additionally advertise the descriptor using an HTTP `Link` 
 ```http
 Link: </.well-known/web-archive.txt>; rel="service-desc"
 ```
+
+## Validator
+
+The validator checks a *web-archive.txt* descriptor against the specification: its TOML structure, the schema rules for its version and, where declared, whether its API endpoints respond.
+
+![web-archive.txt validator running in a terminal](assets/media/images/cli.gif)
+
+   1. Clone the repository:
+
+      ```bash
+      git clone https://github.com/overbrowsing/web-archive.txt.git
+      cd web-archive.txt
+      ```
+
+   2. Validate a target *web-archive.txt*:
+
+      ```bash
+      # Mac / Linux
+      ./validate path/to/web-archive.txt
+
+      # Windows
+      node bin/cli.js path/to/web-archive.txt
+      ```
+
+   3. Validate a target *web-archive.txt* against a version of the specification (e.g. v0.1):
+
+      ```bash
+      # Mac / Linux
+      ./validate path/to/web-archive.txt --0.1
+
+      # Windows
+      node bin/cli.js path/to/web-archive.txt --0.1
+      ```
 
 ## Registry
 
