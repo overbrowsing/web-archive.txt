@@ -10,7 +10,7 @@
 >   - Required properties (✓) **MUST** be present
 >   - Optional properties (✕) **MAY** be omitted
 >   - Unsupported or inapplicable properties **MUST** be omitted (null values are not permitted)
->   - URLs **MUST** be absolute, compliant, and include `http` or `https` scheme
+>   - URIs **MUST** be absolute, compliant, and include `http` or `https` scheme
 >   - Comments are **OPTIONAL** for human interpretation
 
 ## Schema Overview
@@ -50,7 +50,7 @@ The archive manifest defines the identity, governance, and collection scope of a
 
 It consists of three components:
 
-   1. **[`archive`](#21-archive)**: defines the web archive’s core identity and public-facing metadata  
+   1. **[`archive`](#21-archive)**: defines the web archive's core identity and public-facing metadata  
    2. **[`archive.organisation`](#22-archiveorganisation)**: defines the organisation responsible for operating the web archive  
    3. **[`archive.scope`](#23-archivescope)**: defines what is collected, how it is collected, the authority under which it is collected, and any defined collections
 
@@ -63,12 +63,12 @@ The following declares the primary identity of the web archive.
 | Property                                            | Parent         | Type         | Required | Description |
 |-----------------------------------------------------|----------------|--------------|----------|-------------|
 | `archive`                                           |                | Table        | ✓        |             |
-| `↪⠀id`                                              | `archive`      | String       | ✓        | Stable machine-readable web archive identifier consisting of 2–6 lowercase alphanumeric characters |
+| `↪⠀id`                                              | `archive`      | String       | ✓        | Stable machine-readable web archive identifier consisting of 2-6 lowercase alphanumeric characters |
 | `↪⠀name`                                            | `archive`      | Inline Table | ✓        | Web archive naming inline table |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `↪⠀en`               | `name`         | String       | ✕        | English-language web archive name |
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `↪⠀alt`              | `name`         | String       | ✕        | Alternative or abbreviated archive name |
 | `↪⠀established`                                     | `archive`      | String       | ✕        | Web archive establishment year, in [RFC9557](https://rfc-editor.org/info/rfc9557) year format (`YYYY`) |
-| `↪⠀website`                                         | `archive`      | String       | ✓        | Canonical public web archive website URL |
+| `↪⠀website`                                         | `archive`      | String       | ✓        | Canonical public web archive website URI |
 | `↪⠀email`                                           | `archive`      | String       | ✕        | Administrative or operational contact email address |
 
 #### Examples:
@@ -109,7 +109,7 @@ The following declares the institution responsible for operating or governing th
 | &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; `↪⠀alt`              | `name`         | String       | ✕        | Alternative or abbreviated organisation name |
 | `↪⠀type`                                            | `organisation` | String       | ✓        | Institutional classification. Values **MAY** include: `national_archive`, `national_library`, `state_archive`, `state_library`, `university`, `research_institute`, `government`, `nonprofit`, `commercial`, `community` |
 | `↪⠀location`                                        | `organisation` | Array        | ✕        | Jurisdiction identifiers using [ISO 3166-1](https://iso.org/standard/72482.html) or [ISO 3166-2](https://iso.org/standard/72483.html) codes. The property MAY contain multiple jurisdiction identifiers representing hierarchical or overlapping jurisdictions |
-| `↪⠀website`                                         | `organisation` | String       | ✕        | Canonical organisation website URL |
+| `↪⠀website`                                         | `organisation` | String       | ✕        | Canonical organisation website URI |
 
 #### Examples:
 
@@ -198,7 +198,7 @@ The following declares information relating to API documentation, access conditi
 | Property                                            | Parent         | Type         | Required | Description |
 |-----------------------------------------------------|----------------|--------------|----------|-------------|
 | `api`                                               |                | Table        | ✕        |             |
-| `↪⠀documentation`                                   | `api`          | String       | ✕        | URL to API documentation or developer resources |
+| `↪⠀documentation`                                   | `api`          | String       | ✕        | URI to API documentation or developer resources |
 | `↪⠀rate_limit`                                      | `api`          | Boolean      | ✕        | Indicates whether rate limiting is enforced (`true`/`false`). Add comments for additional access restrictions or exceptions |
 
 #### Example:
@@ -349,7 +349,7 @@ raw = "https://nettarkivet.nb.no/search/{datetime}id_/{url}"
 
 ## 5. Complete web-archive.txt Files
 
-The following example illustrates a complete valid *web-archive.txt* manifest for the [UK Government Web Archive (UKGWA)⁠](https://nationalarchives.gov.uk/webarchive/):
+The following example illustrates a complete valid *web-archive.txt* manifest for the [UK Government Web Archive (UKGWA)](https://nationalarchives.gov.uk/webarchive/):
 
 ```toml
 # Complete web-archive.txt for the UK Government Web Archive (UKGWA)
