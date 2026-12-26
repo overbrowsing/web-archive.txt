@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 
-const fs = require('fs');
-const path = require('path');
+const fs = require("fs");
+const path = require("path");
 
 /* ------------------- Runtime ------------------- */
 
@@ -10,20 +10,37 @@ if (!fetch) process.exit(1);
 
 /* ------------------- CLI arguments ------------------- */
 
+const HELP = `usage: ./validate [--<version>] [--collection=ID] [PATH]
+
+Validate a web-archive.txt descriptor and check its API endpoints.
+
+positional arguments:
+  PATH             a web-archive.txt file, or a folder holding one (default: web-archive.txt)
+
+options:
+  --<version>      schema version to validate against, e.g. --0.1 (default: detected)
+  --collection=ID  collection to test endpoints with (default: the first declared)
+  -h, --help       show this help message and exit`;
+
 const args = process.argv.slice(2);
-let file = 'web-archive.txt';
+if (args.some(a => a === "-h" || a === "--help")) {
+  console.log(HELP);
+  process.exit(0);
+}
+
+let file = "web-archive.txt";
 let versionOverride = null;
 let collectionOverride = null;
 
 for (const a of args) {
-  if (a.startsWith('--collection=')) collectionOverride = a.slice('--collection='.length);
-  else if (a.startsWith('--')) versionOverride = a.slice(2);
+  if (a.startsWith("--collection=")) collectionOverride = a.slice("--collection=".length);
+  else if (a.startsWith("--")) versionOverride = a.slice(2);
   else file = a;
 }
 
 /* ------------------- Schema resolution ------------------- */
 
-const SCHEMA_ROOT = path.join(__dirname, '..', 'specification');
+const SCHEMA_ROOT = path.join(__dirname, "..", "specification");
 
 const availableVersions = fs
   .readdirSync(SCHEMA_ROOT)
@@ -32,7 +49,7 @@ const availableVersions = fs
   .sort((a, b) => parseFloat(a) - parseFloat(b));
 
 if (!availableVersions.length) {
-  console.error('No schema versions found');
+  console.error("No schema versions found");
   process.exit(1);
 }
 
@@ -41,18 +58,18 @@ let version = availableVersions.at(-1);
 /* ------------------- Terminal UI ------------------- */
 
 const UI = {
-  symbols: { info: '[▪]', ok: '[✓]', error: '[✕]', issue: '[-]' },
+  symbols: { info: "[▪]", ok: "[✓]", error: "[✕]", issue: "[-]" },
   colors: { info: null, ok: [140, 224, 0], error: [219, 47, 47], issue: [255, 169, 0] },
-  ansi: { info: '39', ok: '32', error: '31', issue: '33' },
+  ansi: { info: "39", ok: "32", error: "31", issue: "33" },
   enabled: !process.env.NO_COLOR && (process.stdout.isTTY || process.env.FORCE_COLOR),
-  truecolor: ['truecolor', '24bit'].includes(process.env.COLORTERM),
-  name: 'WEB-ARCHIVE.TXT VALIDATOR',
-  rule: '─'.repeat(32),
+  truecolor: ["truecolor", "24bit"].includes(process.env.COLORTERM),
+  name: "WEB-ARCHIVE.TXT VALIDATOR",
+  rule: "─".repeat(32),
   shown: false,
 
   paint(text, kind) {
     if (!this.enabled) return text;
-    return `\x1b[${this.truecolor && this.colors[kind] ? `38;2;${this.colors[kind].join(';')}` : this.ansi[kind]}m${text}\x1b[0m`;
+    return `\x1b[${this.truecolor && this.colors[kind] ? `38;2;${this.colors[kind].join(";")}` : this.ansi[kind]}m${text}\x1b[0m`;
   },
 
   dim(text) {
@@ -68,195 +85,177 @@ const UI = {
 
   log(kind, message) {
     this.banner();
-    console.log(`${this.enabled ? this.paint('▪', kind) : this.symbols[kind]} ${message}`);
+    console.log(`${this.enabled ? this.paint("▪", kind) : this.symbols[kind]} ${message}`);
   },
 
   leaf(text, last = false) {
-    console.log(`${this.dim(last ? '└─' : '├─')} ${text}`);
+    console.log(`${this.dim(last ? "└─" : "├─")} ${text}`);
   },
 
   line() {
-    console.log('');
+    console.log("");
   },
 };
 
-/* ------------------- TOML parser ------------------- */
+/* ------------------- TOML ------------------- */
 
-function parseToml(input) {
-  let i = 0;
-  const len = input.length;
-  const root = {};
-  let current = root;
+const TOML_SPACE = /[ \t]*/y;
+const TOML_GAP = /(?:[ \t\r\n]+|#[^\n]*)*/y;
+const TOML_COMMENT = /#[^\n]*/y;
+const TOML_KEY = /[A-Za-z0-9_-]+/y;
+const TOML_VALUE = /[^\s,\]}#]+/y;
+const TOML_ESCAPES = { n: "\n", t: "\t", r: "\r", b: "\b", f: "\f" };
 
-  const fail = msg => {
-    const line = input.slice(0, i).split('\n').length;
-    throw new Error(`TOML parse error at line ${line}: ${msg}`);
+function parseTOML(src) {
+  const root = {}, comments = {};
+  let i = 0, path = [], table = root;
+
+  const fail = what => {
+    throw new SyntaxError(`TOML: expected ${what} on line ${src.slice(0, i).split("\n").length}`);
   };
-
-  const isSpace = c => c === ' ' || c === '\t';
-  const skipSpace = () => { while (i < len && isSpace(input[i])) i++; };
-  const skipToLineEnd = () => { while (i < len && input[i] !== '\n') i++; };
-
-  const skipTrivia = () => {
-    while (i < len) {
-      const c = input[i];
-      if (isSpace(c) || c === '\n' || c === '\r') i++;
-      else if (c === '#') skipToLineEnd();
-      else break;
-    }
+  const eat = pattern => {
+    pattern.lastIndex = i;
+    const m = pattern.exec(src);
+    if (m) i = pattern.lastIndex;
+    return m?.[0];
   };
+  const take = text => src.startsWith(text, i) && !!(i += text.length);
+  const need = text => take(text) || fail(`"${text}"`);
+  const quoted = () => src[i] === '"' || src[i] === "'";
 
-  function parseString(quote) {
-    i++;
-    let out = '';
+  function string() {
+    const quote = src[i], triple = quote.repeat(3), long = src.startsWith(triple, i), end = long ? triple : quote;
+    let out = "";
 
-    while (i < len && input[i] !== quote) {
-      if (quote === '"' && input[i] === '\\') {
-        const esc = input[i + 1];
-        switch (esc) {
-          case 'n': out += '\n'; i += 2; break;
-          case 't': out += '\t'; i += 2; break;
-          case 'r': out += '\r'; i += 2; break;
-          case 'b': out += '\b'; i += 2; break;
-          case 'f': out += '\f'; i += 2; break;
-          case '"': out += '"'; i += 2; break;
-          case '\\': out += '\\'; i += 2; break;
-          case 'u': out += String.fromCodePoint(parseInt(input.slice(i + 2, i + 6), 16)); i += 6; break;
-          case 'U': out += String.fromCodePoint(parseInt(input.slice(i + 2, i + 10), 16)); i += 10; break;
-          default: out += esc; i += 2;
-        }
-      } else {
-        out += input[i++];
+    for (i += end.length; i < src.length; i++) {
+      if (take(end)) return out;
+      const c = src[i];
+      if (c === "\n" && !long) break;
+      if (c !== "\\" || quote === "'") {
+        out += c;
+        continue;
       }
+      const code = src[++i], size = { u: 4, U: 8 }[code];
+      if (size) {
+        out += String.fromCodePoint(parseInt(src.slice(i + 1, i + 1 + size), 16));
+        i += size;
+      } else out += TOML_ESCAPES[code] ?? code;
     }
 
-    if (input[i] !== quote) fail('unterminated string');
-    i++;
+    return fail("a closing quote");
+  }
+
+  function keys() {
+    const out = [];
+    do {
+      eat(TOML_SPACE);
+      out.push(quoted() ? string() : eat(TOML_KEY) ?? fail("a key"));
+      eat(TOML_SPACE);
+    } while (take("."));
     return out;
   }
 
-  function parseKey() {
-    skipSpace();
-    if (input[i] === '"' || input[i] === "'") return parseString(input[i]);
-
-    const start = i;
-    while (i < len && /[A-Za-z0-9_-]/.test(input[i])) i++;
-    if (i === start) fail('expected key');
-    return input.slice(start, i);
-  }
-
-  function parseValue() {
-    skipSpace();
-    const c = input[i];
-
-    if (c === '"' || c === "'") return parseString(c);
-    if (c === '[') return parseArray();
-    if (c === '{') return parseInlineTable();
-    if (input.startsWith('true', i)) { i += 4; return true; }
-    if (input.startsWith('false', i)) { i += 5; return false; }
-
-    const start = i;
-    while (i < len && !',]}\n#\r'.includes(input[i])) i++;
-    const raw = input.slice(start, i).trim();
-    if (!raw) fail('expected value');
-    return /^-?\d+(\.\d+)?$/.test(raw) ? Number(raw) : raw;
-  }
-
-  function parseArray() {
-    i++;
-    const arr = [];
-
-    while (true) {
-      skipTrivia();
-      if (input[i] === ']') { i++; return arr; }
-
-      arr.push(parseValue());
-      skipTrivia();
-
-      if (input[i] === ',') { i++; continue; }
-      if (input[i] === ']') { i++; return arr; }
-      fail("expected ',' or ']' in array");
+  function list(close, item) {
+    for (eat(TOML_GAP); !take(close); eat(TOML_GAP)) {
+      item();
+      eat(TOML_GAP);
+      if (!take(",") && src[i] !== close) fail(`"," or "${close}"`);
     }
   }
 
-  function parseInlineTable() {
-    i++;
-    const obj = {};
-    skipSpace();
-    if (input[i] === '}') { i++; return obj; }
-
-    while (true) {
-      const key = parseKey();
-      skipSpace();
-      if (input[i] !== '=') fail("expected '=' in inline table");
-      i++;
-      obj[key] = parseValue();
-      skipSpace();
-
-      if (input[i] === ',') { i++; skipSpace(); continue; }
-      if (input[i] === '}') { i++; return obj; }
-      fail("expected ',' or '}' in inline table");
+  function value() {
+    eat(TOML_SPACE);
+    if (quoted()) return string();
+    if (take("[")) {
+      const out = [];
+      list("]", () => out.push(value()));
+      return out;
     }
-  }
-
-  function parseTableHeader() {
-    i++;
-    const parts = [];
-
-    while (true) {
-      parts.push(parseKey());
-      skipSpace();
-      if (input[i] === '.') { i++; continue; }
-      break;
+    if (take("{")) {
+      const out = {};
+      list("}", () => pair(out));
+      return out;
     }
 
-    if (input[i] !== ']') fail("expected ']' after table header");
-    i++;
-
-    current = parts.reduce((node, part) => {
-      if (typeof node[part] !== 'object' || Array.isArray(node[part])) node[part] = {};
-      return node[part];
-    }, root);
+    const word = eat(TOML_VALUE) ?? fail("a value");
+    if (word === "true" || word === "false") return word === "true";
+    const number = Number(word.replace(/_/g, ""));
+    return isNaN(number) ? word : number;
   }
 
-  while (true) {
-    skipTrivia();
-    if (i >= len) break;
+  function pair(target) {
+    const at = keys();
+    need("=");
+    for (const key of at.slice(0, -1)) target = target[key] ??= {};
+    target[at.at(-1)] = value();
+    return at;
+  }
 
-    if (input[i] === '[') {
-      parseTableHeader();
-      continue;
+  function open(at, many) {
+    let node = root;
+    for (const [n, key] of at.entries()) {
+      node[key] ??= many && n === at.length - 1 ? [] : {};
+      node = node[key];
+      if (!Array.isArray(node)) continue;
+      if (many && n === at.length - 1) node.push({});
+      node = node.at(-1);
     }
-
-    const key = parseKey();
-    skipSpace();
-    if (input[i] !== '=') fail(`expected '=' after key "${key}"`);
-    i++;
-
-    current[key] = parseValue();
-    skipSpace();
-    if (input[i] === '#') skipToLineEnd();
+    return node;
   }
 
-  return root;
+  for (eat(TOML_GAP); i < src.length; eat(TOML_GAP)) {
+    if (take("[")) {
+      const many = take("[");
+      path = keys();
+      need(many ? "]]" : "]");
+      table = open(path, many);
+      eat(TOML_SPACE);
+      eat(TOML_COMMENT);
+    } else {
+      const at = pair(table);
+      eat(TOML_SPACE);
+      const note = eat(TOML_COMMENT)?.slice(1).trim();
+      if (note) comments[[...path, ...at].join(".")] = note;
+    }
+    if (i < src.length && !/[\r\n]/.test(src[i])) fail("the end of the line");
+  }
+
+  return Object.defineProperty(root, "__comments", { value: comments });
 }
+
+/* ------------------- Names ------------------- */
 
 function normaliseNames(node) {
   if (Array.isArray(node)) return node.forEach(normaliseNames);
-  if (!node || typeof node !== 'object') return;
+  if (!node || typeof node !== "object") return;
 
   for (const [key, val] of Object.entries(node)) {
     const isNameShorthand =
-      key === 'name' &&
+      key === "name" &&
       Array.isArray(val) &&
       val.length === 2 &&
-      typeof val[0] === 'string' &&
-      val[1] && typeof val[1] === 'object' && !Array.isArray(val[1]) &&
-      !('text' in val[1]);
+      typeof val[0] === "string" &&
+      val[1] && typeof val[1] === "object" && !Array.isArray(val[1]) &&
+      !("text" in val[1]);
 
     if (isNameShorthand) node[key] = { text: val[0], ...val[1] };
     else normaliseNames(val);
   }
+}
+
+function formatName(nameField) {
+  if (nameField == null) return "Unknown archive";
+
+  const candidates = Array.isArray(nameField) ? nameField : [nameField];
+  const obj = candidates.find(n => n && typeof n === "object");
+  const str = candidates.find(n => typeof n === "string");
+
+  if (!obj) return str || "Unknown archive";
+
+  const text = obj.text || str;
+  if (obj.en && text) return `${obj.en} (${text})`;
+  if (obj.alt && text) return `${text} (${obj.alt})`;
+  return text || obj.en || obj.alt || "Unknown archive";
 }
 
 /* ------------------- Schema validator ------------------- */
@@ -264,17 +263,17 @@ function normaliseNames(node) {
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const TYPE_CHECKS = {
-  object: v => v !== null && typeof v === 'object' && !Array.isArray(v),
+  object: v => v !== null && typeof v === "object" && !Array.isArray(v),
   array: Array.isArray,
-  string: v => typeof v === 'string',
-  boolean: v => typeof v === 'boolean',
-  number: v => typeof v === 'number',
-  integer: v => typeof v === 'number' && Number.isInteger(v),
+  string: v => typeof v === "string",
+  boolean: v => typeof v === "boolean",
+  number: v => typeof v === "number",
+  integer: v => typeof v === "number" && Number.isInteger(v),
 };
 
 function resolveRef(root, ref) {
-  const parts = ref.replace(/^#/, '').split('/').filter(Boolean);
-  return [parts.reduce((node, part) => node[part], root), `/${parts.join('/')}`];
+  const parts = ref.replace(/^#/, "").split("/").filter(Boolean);
+  return [parts.reduce((node, part) => node[part], root), `/${parts.join("/")}`];
 }
 
 function validateAgainst(instance, schema, root, instancePath, schemaPath, errors) {
@@ -290,7 +289,7 @@ function validateAgainst(instance, schema, root, instancePath, schemaPath, error
       return !subErrors.length;
     }).length;
 
-    if (matches !== 1) errors.push({ instancePath, schemaPath: `${schemaPath}/oneOf`, message: 'must match exactly one schema in oneOf' });
+    if (matches !== 1) errors.push({ instancePath, schemaPath: `${schemaPath}/oneOf`, message: "must match exactly one schema in oneOf" });
     return;
   }
 
@@ -301,7 +300,7 @@ function validateAgainst(instance, schema, root, instancePath, schemaPath, error
       return !subErrors.length;
     });
 
-    if (!matched) errors.push({ instancePath, schemaPath: `${schemaPath}/anyOf`, message: 'must match at least one schema in anyOf' });
+    if (!matched) errors.push({ instancePath, schemaPath: `${schemaPath}/anyOf`, message: "must match at least one schema in anyOf" });
     return;
   }
 
@@ -322,7 +321,7 @@ function validateAgainst(instance, schema, root, instancePath, schemaPath, error
     if (schema.additionalProperties === false) {
       for (const k of Object.keys(instance)) {
         if (!(k in properties)) {
-          errors.push({ instancePath, schemaPath: `${schemaPath}/additionalProperties`, message: 'must NOT have additional properties' });
+          errors.push({ instancePath, schemaPath: `${schemaPath}/additionalProperties`, message: "must NOT have additional properties" });
         }
       }
     }
@@ -344,11 +343,11 @@ function validateAgainst(instance, schema, root, instancePath, schemaPath, error
     }
   }
 
-  if (typeof instance === 'string') {
+  if (typeof instance === "string") {
     if (schema.pattern && !new RegExp(schema.pattern).test(instance)) {
       errors.push({ instancePath, schemaPath: `${schemaPath}/pattern`, message: `must match pattern "${schema.pattern}"` });
     }
-    if (schema.format === 'email' && !EMAIL_RE.test(instance)) {
+    if (schema.format === "email" && !EMAIL_RE.test(instance)) {
       errors.push({ instancePath, schemaPath: `${schemaPath}/format`, message: 'must match format "email"' });
     }
   }
@@ -356,7 +355,7 @@ function validateAgainst(instance, schema, root, instancePath, schemaPath, error
 
 function schemaErrors(instance, schema) {
   const errors = [];
-  validateAgainst(instance, schema, schema, '', '', errors);
+  validateAgainst(instance, schema, schema, "", "", errors);
   return errors;
 }
 
@@ -365,8 +364,8 @@ function schemaErrors(instance, schema) {
 function buildIndex(schema) {
   const map = new Map();
 
-  const walk = (n, p = '') => {
-    if (!n || typeof n !== 'object') return;
+  const walk = (n, p = "") => {
+    if (!n || typeof n !== "object") return;
     if (n.description) map.set(p, n.description);
 
     if (n.properties)
@@ -390,17 +389,17 @@ function buildIndex(schema) {
 /* ------------------- Error resolver ------------------- */
 
 const resolveErr = (err, index) => {
-  const p = (err.schemaPath || '')
-    .replace(/^#/, '')
-    .replace(/\/(pattern|type|format|minLength|maxLength|minimum|maximum)$/, '');
+  const p = (err.schemaPath || "")
+    .replace(/^#/, "")
+    .replace(/\/(pattern|type|format|minLength|maxLength|minimum|maximum)$/, "");
 
-  return index.get(p) || index.get(p.replace(/\/[^/]+$/, '')) || err.message;
+  return index.get(p) || index.get(p.replace(/\/[^/]+$/, "")) || err.message;
 };
 
 /* ------------------- Version resolver ------------------- */
 
 function loadSchema(v) {
-  return require(path.join(SCHEMA_ROOT, `v${v}`, 'schema.json'));
+  return require(path.join(SCHEMA_ROOT, `v${v}`, "schema.json"));
 }
 
 function tryVersions(archive) {
@@ -411,7 +410,7 @@ function tryVersions(archive) {
 }
 
 function resolveVersion(archive) {
-  const declared = archive?.version?.replace(/^v/, '');
+  const declared = archive?.version?.replace(/^v/, "");
   const detected = tryVersions(archive);
   const requested =
     versionOverride && availableVersions.includes(versionOverride)
@@ -419,12 +418,12 @@ function resolveVersion(archive) {
       : null;
 
   if (declared && detected && declared !== detected) {
-    UI.log('error', `Manifest version (v${declared}) does not match requested schema version (v${detected})`);
+    UI.log("error", `Manifest version (v${declared}) does not match requested schema version (v${detected})`);
     process.exit(1);
   }
 
   if (versionOverride && !requested)
-    UI.log('issue', `Version v${versionOverride} not found, auto-detecting...`);
+    UI.log("issue", `Version v${versionOverride} not found, auto-detecting...`);
 
   return requested || declared || detected || version;
 }
@@ -433,92 +432,73 @@ function resolveVersion(archive) {
 
 const collectEndpoints = ({ api = {} }) =>
   [
-    ['CDX Server API', api.cdx?.query],
-    ['TimeMap (Memento Protocol)', api.memento?.timemap],
-    ['TimeGate (Memento Protocol)', api.memento?.timegate],
+    ["CDX Server API", api.cdx?.query],
+    ["TimeMap (Memento Protocol)", api.memento?.timemap],
+    ["TimeGate (Memento Protocol)", api.memento?.timegate],
   ]
     .filter(([, e]) => e?.endpoint)
-    .map(([label, e]) => [label, e.endpoint, e.access || 'online']);
+    .map(([label, e]) => [label, e.endpoint, e.access || "online"]);
 
-const CHECK_HEADERS = {
-  'User-Agent': 'Mozilla/5.0 (compatible; web-archive-txt; +https://github.com/overbrowsing/web-archive.txt)',
-};
+const USER_AGENT = "Mozilla/5.0 (compatible; Overbrowsing; web-archive.txt; +https://overbrowsing.com)";
 
 const probeUrl = (url, collection) =>
-  url.replace(/\{collection\}/g, collection ?? 'x').replace(/\{[^}]+\}/g, 'x');
+  url.replace(/\{collection\}/g, collection ?? "x").replace(/\{[^}]+\}/g, "x");
 
 async function check(url, access, collection) {
-  if (!url) return ['error', 'no endpoint URI'];
-  if (access === 'local' || access === 'offline') return ['skip', access];
-  if (url.includes('{collection}') && !collection)
-    return ['error', 'endpoint uses {collection} but archive.scope.collections is not declared'];
+  if (!url) return ["error", "no endpoint URI"];
+  if (access === "local" || access === "offline") return ["skip", access];
+  if (url.includes("{collection}") && !collection)
+    return ["error", "endpoint uses {collection} but archive.scope.collections is not declared"];
 
   try {
-    const res = await fetch(probeUrl(url, collection), { headers: CHECK_HEADERS });
-    if (res.ok || res.status === 404) return ['ok', null];
-    return ['error', `HTTP ${res.status} ${res.statusText}`.trim()];
-  } catch (e) {
-    return ['error', e.cause?.message || e.message];
+    const res = await fetch(probeUrl(url, collection), { headers: { "User-Agent": USER_AGENT } });
+    if (res.ok || res.status === 404) return ["ok", null];
+    return ["error", `HTTP ${res.status} ${res.statusText}`.trim()];
+  } catch (err) {
+    return ["error", err.cause?.message || err.message];
   }
-}
-
-/* ------------------- Name formatting ------------------- */
-
-function formatName(nameField) {
-  if (nameField == null) return 'Unknown archive';
-
-  const candidates = Array.isArray(nameField) ? nameField : [nameField];
-  const obj = candidates.find(n => n && typeof n === 'object');
-  const str = candidates.find(n => typeof n === 'string');
-
-  if (!obj) return str || 'Unknown archive';
-
-  const text = obj.text || str;
-  if (obj.en && text) return `${obj.en} (${text})`;
-  if (obj.alt && text) return `${text} (${obj.alt})`;
-  return text || obj.en || obj.alt || 'Unknown archive';
 }
 
 /* ------------------- Main ------------------- */
 
 (async function main() {
   if (fs.existsSync(file) && fs.statSync(file).isDirectory()) {
-    file = path.join(file, 'web-archive.txt');
+    file = path.join(file, "web-archive.txt");
   }
 
   UI.line();
-  UI.log('info', `Checking ${file}...`);
+  UI.log("info", `Checking ${file}...`);
 
   const filePath = path.resolve(process.cwd(), file);
 
   if (!fs.existsSync(filePath)) {
-    UI.log('error', 'File not found');
+    UI.log("error", "File not found");
     process.exit(1);
   }
 
   let archive;
   try {
-    archive = parseToml(fs.readFileSync(filePath, 'utf8'));
-  } catch (e) {
-    UI.log('error', `TOML parse error: ${e.message}`);
+    archive = parseTOML(fs.readFileSync(filePath, "utf8"));
+  } catch (err) {
+    UI.log("error", `TOML parse error: ${err.message.replace(/^TOML: /, "")}`);
     process.exit(1);
   }
   normaliseNames(archive);
 
   version = resolveVersion(archive);
-  UI.log('info', `Schema detected v${version}`);
+  UI.log("info", `Schema detected v${version}`);
 
   const schema = loadSchema(version);
   const errors = schemaErrors(archive, schema);
 
   if (errors.length) {
     const index = buildIndex(schema);
-    UI.log('error', 'Schema validation error(s) detected');
+    UI.log("error", "Schema validation error(s) detected");
 
     for (const e of errors) {
-      UI.log('issue', `Property: ${(e.instancePath || '/').replace(/^\//, '').replace(/\//g, '.')}`);
-      UI.log('issue', `Value: ${JSON.stringify((e.instancePath || '').split('/').filter(Boolean).reduce((acc, key) => acc?.[key], archive))}`);
-      UI.log('issue', `Reason: ${resolveErr(e, index)}`);
+      UI.log("issue", `Property: ${(e.instancePath || "/").replace(/^\//, "").replace(/\//g, ".")}`);
+      UI.log("issue", `Value: ${JSON.stringify((e.instancePath || "").split("/").filter(Boolean).reduce((acc, key) => acc?.[key], archive))}`);
+      UI.log("issue", `Reason: ${resolveErr(e, index)}`);
       UI.line();
     }
 
@@ -529,43 +509,43 @@ function formatName(nameField) {
   let unreachable = 0;
 
   if (!endpoints.length) {
-    UI.log('info', 'No API endpoints declared');
+    UI.log("info", "No API endpoints declared");
   } else {
-    UI.log('info', 'Checking API endpoints...');
+    UI.log("info", "Checking API endpoints...");
 
     const collectionIds = (archive?.archive?.scope?.collections || []).map(c => c.id);
     let collection = collectionIds[0] || null;
     if (collectionOverride) {
       if (!collectionIds.includes(collectionOverride))
-        UI.log('issue', `Collection "${collectionOverride}" is not declared in archive.scope.collections; testing it anyway`);
+        UI.log("issue", `Collection "${collectionOverride}" is not declared in archive.scope.collections; testing it anyway`);
       collection = collectionOverride;
     }
 
     for (const [label, url, access] of endpoints) {
-      const usesCollection = url.includes('{collection}');
+      const usesCollection = url.includes("{collection}");
       const [status, detail] = await check(url, access, usesCollection ? collection : null);
 
-      const kind = status === 'ok' ? 'ok' : 'issue';
+      const kind = status === "ok" ? "ok" : "issue";
       UI.log(kind, label);
       UI.leaf(`Endpoint: ${url}`);
       if (usesCollection && collection) UI.leaf(`Collection: ${collection}`);
       UI.leaf(
-        status === 'ok'
-          ? 'Status: Online'
-          : status === 'skip'
-            ? `Status: ${detail === 'offline' ? 'Offline' : 'Local only'}`
-            : `Status: Unreachable${detail ? ` (${detail})` : ''}`,
+        status === "ok"
+          ? "Status: Online"
+          : status === "skip"
+            ? `Status: ${detail === "offline" ? "Offline" : "Local only"}`
+            : `Status: Unreachable${detail ? ` (${detail})` : ""}`,
         true
       );
-      if (status === 'error') unreachable++;
+      if (status === "error") unreachable++;
     }
   }
 
-  UI.log('ok', 'Validation passed');
+  UI.log("ok", "Validation passed");
   if (unreachable) {
-    UI.log('issue', `${unreachable} endpoint${unreachable === 1 ? '' : 's'} unreachable (schema is valid; this does not fail validation)`);
+    UI.log("issue", `${unreachable} endpoint${unreachable === 1 ? "" : "s"} unreachable (schema is valid; this does not fail validation)`);
   }
-  UI.log('info', `Web archive detected: ${formatName(archive?.archive?.name)}`);
+  UI.log("info", `Web archive detected: ${formatName(archive?.archive?.name)}`);
 
   UI.line();
 })();
