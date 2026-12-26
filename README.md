@@ -228,7 +228,7 @@ To be listed, or to update an entry, publish a *web-archive.txt* descriptor at `
 
 ### Using the registry
 
-This registry **MAY** be used as an interim aggregator via [overbrowsing.com](https://overbrowsing.com/web-archive.txt/registry), which serves the files from this repository. The examples below show how. [jsDelivr](https://jsdelivr.com), the [GitHub Contents API](https://docs.github.com/en/rest/repos/contents/) and `raw.githubusercontent.com` remain available as a fallback.
+This registry can be used as an interim aggregator at [overbrowsing.com/web-archive.txt/registry](https://overbrowsing.com/web-archive.txt/registry). The following are examples to get started.
 
    1. Fetch a *web-archive.txt* descriptor from the registry (e.g. Internet Archive):
 
