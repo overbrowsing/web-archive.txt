@@ -228,13 +228,12 @@ To be listed, or to update an entry, publish a *web-archive.txt* descriptor at `
 
 ### Using the registry
 
-This registry **MAY** be used as an interim aggregator via [jsDelivr](https://jsdelivr.com), which serves the files from GitHub. The examples below show how. The [GitHub Contents API](https://docs.github.com/en/rest/repos/contents/) and `raw.githubusercontent.com` remain available as a fallback.
-
+This registry **MAY** be used as an interim aggregator via [overbrowsing.com](https://overbrowsing.com/web-archive.txt/registry), which serves the files from this repository. The examples below show how. [jsDelivr](https://jsdelivr.com), the [GitHub Contents API](https://docs.github.com/en/rest/repos/contents/) and `raw.githubusercontent.com` remain available as a fallback.
 
    1. Fetch a *web-archive.txt* descriptor from the registry (e.g. Internet Archive):
 
       ```bash
-      REGISTRY="https://cdn.jsdelivr.net/gh/overbrowsing/web-archive.txt@main/registry"
+      REGISTRY="https://overbrowsing.com/web-archive.txt/registry"
       ARCHIVE="ia"
 
       curl -sL "$REGISTRY/$ARCHIVE/web-archive.txt"
@@ -243,8 +242,8 @@ This registry **MAY** be used as an interim aggregator via [jsDelivr](https://js
    2. Fetch every *web-archive.txt* descriptor from the registry:
 
       ```bash
-      REGISTRY="https://cdn.jsdelivr.net/gh/overbrowsing/web-archive.txt@main/registry"
-      ARCHIVES=$(curl -sL "https://data.jsdelivr.com/v1/packages/gh/overbrowsing/web-archive.txt@main?structure=flat" | grep -o '/registry/[^/]*/web-archive.txt' | cut -d'/' -f3)
+      REGISTRY="https://overbrowsing.com/web-archive.txt/registry"
+      ARCHIVES=$(curl -sL "$REGISTRY")
 
       echo "$ARCHIVES" | while read -r ARCHIVE; do
         curl -sL "$REGISTRY/$ARCHIVE/web-archive.txt"
@@ -254,32 +253,42 @@ This registry **MAY** be used as an interim aggregator via [jsDelivr](https://js
    3. Check which web archives that support the CDX Server API or Memento Protocol have archived a URI, and show the number of captures.
 
       ```bash
-      REGISTRY="https://cdn.jsdelivr.net/gh/overbrowsing/web-archive.txt@main/registry"
-      ARCHIVES=$(curl -sL "https://data.jsdelivr.com/v1/packages/gh/overbrowsing/web-archive.txt@main?structure=flat" | grep -o '/registry/[^/]*/web-archive.txt' | cut -d'/' -f3)
+      REGISTRY="https://overbrowsing.com/web-archive.txt/registry"
+      ARCHIVES=$(curl -sL "$REGISTRY")
       URI="https://example.com"
 
       printf "\n%-14s %-12s %s\n%-14s %-12s %s\n" "Captures" "Source" "Web archive" "--------" "------" "-----------"
 
-      echo "$ARCHIVES" | while read -r ARCHIVE; do
-        DESCRIPTOR=$(curl -sL "$REGISTRY/$ARCHIVE/web-archive.txt")
-        CDX=$(echo "$DESCRIPTOR" | awk '/^\[api\.cdx\]/{f=1;next} /^\[/{f=0} f' | grep 'access = "online"' | grep -o 'endpoint = "[^"]*"' | head -1 | cut -d'"' -f2)
-        TIMEMAP=$(echo "$DESCRIPTOR" | grep '^timemap' | grep 'access = "online"' | grep -o 'endpoint = "[^"]*"' | head -1 | cut -d'"' -f2)
-        if [ -n "$CDX" ]; then SOURCE="CDX"; ENDPOINT="$CDX"; elif [ -n "$TIMEMAP" ]; then SOURCE="TimeMap"; ENDPOINT="$TIMEMAP"; else continue; fi
-        COLLECTION=$(echo "$DESCRIPTOR" | grep -o '{ id = "[^"]*"' | head -1 | cut -d'"' -f2)
+      count() {
+        DESCRIPTOR=$(curl -sL "$REGISTRY/$1/web-archive.txt")
+        CDX=$(echo "$DESCRIPTOR" | sed -n '/^\[api\.cdx\]/,/^\[/s/.*endpoint = "\([^"]*\)".*access = "online".*/\1/p' | head -1)
+        TIMEMAP=$(echo "$DESCRIPTOR" | sed -n 's/^timemap.*endpoint = "\([^"]*\)".*access = "online".*/\1/p' | head -1)
+        COLLECTION=$(echo "$DESCRIPTOR" | sed -n 's/^[^{]*{ id = "\([^"]*\)".*/\1/p' | head -1)
+        NAME=$(echo "$DESCRIPTOR" | grep -m1 '^name =')
+        ALT=$(echo "$NAME" | sed -n 's/.*alt = "\([^"]*\)".*/ (\1)/p')
+        case "$NAME" in *'en = "'*) NAME=${NAME#*en = \"} ;; *) NAME=${NAME#*\"} ;; esac
+
+        if [ -n "$CDX" ]; then
+          SOURCE="CDX" ENDPOINT="$CDX" CAPTURE='^[^ ]+ [0-9]{14} '
+        elif [ -n "$TIMEMAP" ]; then
+          SOURCE="TimeMap" ENDPOINT="$TIMEMAP" CAPTURE='rel="[^"]*memento[^"]*"|"timestamp": ?"[0-9]{14}"'
+        else
+          return
+        fi
+
         QUERY=${ENDPOINT//\{collection\}/"$COLLECTION"}
         QUERY=${QUERY//\{url\}/"$URI"}
-        if [ "$SOURCE" = "CDX" ]; then
-          CAPTURES=$(curl -sL -m 30 "$QUERY" | grep -cE '^[^ ]+ [0-9]{14} ')
-        else
-          CAPTURES=$(curl -sL -m 30 "$QUERY" | grep -oE 'rel="[^"]*memento[^"]*"|"timestamp": ?"[0-9]{14}"' | wc -l | tr -d ' ')
-        fi
-        NAME_LINE=$(echo "$DESCRIPTOR" | grep -m1 '^name =')
-        NAME=$(echo "$NAME_LINE" | grep -o 'en = "[^"]*"' | cut -d'"' -f2)
-        [ -z "$NAME" ] && NAME=$(echo "$NAME_LINE" | grep -o '"[^"]*"' | head -1 | tr -d '"')
-        ALT=$(echo "$NAME_LINE" | grep -o 'alt = "[^"]*"' | cut -d'"' -f2)
-        [ -n "$ALT" ] && NAME="$NAME ($ALT)"
-        printf "%-14s %-12s %s\n" "$CAPTURES" "$SOURCE" "$NAME"
-      done
+        CAPTURES=$(curl -sL -m 30 "$QUERY" | grep -oE "$CAPTURE" | wc -l)
+        printf "%-14d %-12s %s\n" "$CAPTURES" "$SOURCE" "${NAME%%\"*}$ALT"
+      }
+
+      (
+        for ARCHIVE in $(echo "$ARCHIVES"); do
+          count "$ARCHIVE" &
+          [ $((RUNNING = (RUNNING + 1) % 10)) = 0 ] && wait
+        done
+        wait
+      )
       ```
 
 ## Credits
