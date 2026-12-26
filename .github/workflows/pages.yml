@@ -1,0 +1,40 @@
+name: Publish registry
+
+on:
+  push:
+    branches: [main]
+    paths: ["registry/**", ".github/workflows/pages.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency: pages
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - shell: bash
+        run: |
+          mkdir site
+          cp -r registry site
+          ls registry > site/registry/index.html
+          for archive in registry/*; do
+            file="$archive/web-archive.txt"
+            cp "$file" "site/$archive/index.html"
+            hash=$(openssl dgst -sha256 -binary "$file" | base64)
+            printf '{"name":"/%s","hash":"%s"}\n' "$file" "$hash"
+          done | jq -cs '{ files: . }' > site/registry/files.json
+          echo '<!DOCTYPE html><meta charset="utf-8"><title>web-archive.txt</title><meta http-equiv="refresh" content="0; url=/technology/web-archive-txt"><a href="/technology/web-archive-txt">web-archive.txt</a>' > site/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with: { path: site }
+      - id: deploy
+        uses: actions/deploy-pages@v5
