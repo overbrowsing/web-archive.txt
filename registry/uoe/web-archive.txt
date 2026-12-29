@@ -11,7 +11,7 @@ email = "heritagecollections@ed.ac.uk"
 [archive.organisation]
 name = [ "The University of Edinburgh", { alt = "UoE" } ]
 type = "university"
-location = [ "GB" ]
+location = [ "GB-SCT" ]
 website = "https://ed.ac.uk"
 
 [archive.scope]
